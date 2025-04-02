@@ -21,33 +21,33 @@ const { title, description = "Portfolio website showcasing my projects and resum
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body class="min-h-screen flex flex-col">
-    <header class="py-4 bg-gradient-to-r from-[#1e293b] to-[#0f172a] border-b border-[#334155] backdrop-blur-sm sticky top-0 z-50">
+    <header class="py-4 bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
       <div class="container mx-auto px-4 md:px-6">
         <nav class="flex justify-between items-center">
-          <a href="/" class="text-xl font-bold text-[#f8fafc] flex items-center">
-            <span class="text-[#3b82f6] mr-1">&lt;</span>
+          <a href="/" class="text-xl font-bold text-black flex items-center">
+            <span class="text-black mr-1">&lt;</span>
             <span>Joshua Hiepler</span>
-            <span class="text-[#3b82f6] ml-1">/&gt;</span>
+            <span class="text-black ml-1">/&gt;</span>
           </a>
           <div class="hidden md:flex gap-6">
-            <a href="/" class="py-2 px-3 text-[#e2e8f0] hover:text-[#3b82f6] transition-colors relative group">
+            <a href="/" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
               Home
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#3b82f6] transition-all duration-300 group-hover:w-full"></span>
+              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </a>
-            <a href="/resume" class="py-2 px-3 text-[#e2e8f0] hover:text-[#3b82f6] transition-colors relative group">
+            <a href="/resume" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
               Resume
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#3b82f6] transition-all duration-300 group-hover:w-full"></span>
+              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </a>
-            <a href="/about" class="py-2 px-3 text-[#e2e8f0] hover:text-[#3b82f6] transition-colors relative group">
+            <a href="/about" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
               About
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#3b82f6] transition-all duration-300 group-hover:w-full"></span>
+              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </a>
-            <a href="/contact" class="py-2 px-3 text-[#e2e8f0] hover:text-[#3b82f6] transition-colors relative group">
+            <a href="/contact" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
               Contact
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#3b82f6] transition-all duration-300 group-hover:w-full"></span>
+              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </a>
           </div>
-          <button class="md:hidden text-[#e2e8f0]" aria-label="Menu">
+          <button class="md:hidden text-gray-800" aria-label="Menu">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="3" y1="12" x2="21" y2="12"></line>
               <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -62,15 +62,15 @@ const { title, description = "Portfolio website showcasing my projects and resum
       <slot />
     </main>
     
-    <footer class="py-8 bg-[#1e293b] border-t border-[#334155] mt-auto">
-      <div class="container mx-auto px-4 md:px-6 text-center text-[#94a3b8]">
+    <footer class="py-8 bg-gray-100 border-t border-gray-200 mt-auto">
+      <div class="container mx-auto px-4 md:px-6 text-center text-gray-600">
         <div class="flex justify-center gap-6 mb-4">
-          <a href="https://linkedin.com/in/jthiepler" target="_blank" rel="noopener noreferrer" class="text-[#94a3b8] hover:text-[#3b82f6] transition-colors">
+          <a href="https://linkedin.com/in/jthiepler" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-black transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
               <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
             </svg>
           </a>
-          <a href="mailto:jt@hiepler.name" class="text-[#94a3b8] hover:text-[#3b82f6] transition-colors">
+          <a href="mailto:jt@hiepler.name" class="text-gray-600 hover:text-black transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
               <polyline points="22,6 12,13 2,6"></polyline>
@@ -85,17 +85,17 @@ const { title, description = "Portfolio website showcasing my projects and resum
 
 <style is:global>
   :root {
-    --color-text: #e2e8f0;
-    --color-bg: #0f172a;
-    --color-primary: #3b82f6;
-    --color-secondary: #10b981;
-    --color-accent: #8b5cf6;
-    --color-card-bg: #1e293b;
-    --color-card-border: #334155;
-    --color-nav: #1e293b;
-    --color-heading: #f8fafc;
-    --color-button: #3b82f6;
-    --color-button-hover: #2563eb;
+    --color-text: #111827;
+    --color-bg: #ffffff;
+    --color-primary: #000000;
+    --color-secondary: #4b5563;
+    --color-accent: #6b7280;
+    --color-card-bg: #f9fafb;
+    --color-card-border: #e5e7eb;
+    --color-nav: #ffffff;
+    --color-heading: #000000;
+    --color-button: #000000;
+    --color-button-hover: #1f2937;
   }
   
   html {
@@ -110,8 +110,8 @@ const { title, description = "Portfolio website showcasing my projects and resum
     background: var(--color-bg);
     min-height: 100vh;
     background-image: 
-      radial-gradient(circle at 25px 25px, rgba(59, 130, 246, 0.15) 2%, transparent 0%),
-      radial-gradient(circle at 75px 75px, rgba(139, 92, 246, 0.1) 2%, transparent 0%);
+      radial-gradient(circle at 25px 25px, rgba(0, 0, 0, 0.03) 2%, transparent 0%),
+      radial-gradient(circle at 75px 75px, rgba(0, 0, 0, 0.02) 2%, transparent 0%);
     background-size: 100px 100px;
   }
 
@@ -127,21 +127,21 @@ const { title, description = "Portfolio website showcasing my projects and resum
   }
   
   ::-webkit-scrollbar-track {
-    background: #1e293b;
+    background: #f1f1f1;
   }
   
   ::-webkit-scrollbar-thumb {
-    background: #3b82f6;
+    background: #888;
     border-radius: 5px;
   }
   
   ::-webkit-scrollbar-thumb:hover {
-    background: #2563eb;
+    background: #555;
   }
   
   /* Text selection color */
   ::selection {
-    background: rgba(59, 130, 246, 0.3);
-    color: #f8fafc;
+    background: rgba(0, 0, 0, 0.1);
+    color: #000000;
   }
 </style>

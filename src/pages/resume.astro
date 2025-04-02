@@ -94,20 +94,20 @@ const resume = {
 
 <Layout title="Resume | Joshua Hiepler" description="Joshua Hiepler's resume - NLP Data Scientist specialized in financial applications">
   <section class="py-16 relative">
-    <div class="absolute inset-0 bg-[url('/images/grid.svg')] bg-repeat opacity-5 z-0"></div>
+    <div class="absolute inset-0 bg-[url('/images/grid.svg')] bg-repeat opacity-10 z-0"></div>
     
     <div class="container mx-auto px-4 md:px-6 relative z-10">
       <div class="max-w-4xl mx-auto">
         <div class="flex justify-between items-center mb-12">
           <div>
-            <div class="inline-block px-3 py-1 bg-[#0c4a6e] bg-opacity-30 rounded-full text-[#38bdf8] text-sm font-medium mb-2 border border-[#0e7490] border-opacity-20">
+            <div class="inline-block px-3 py-1 bg-gray-100 rounded-full text-gray-800 text-sm font-medium mb-2 border border-gray-200">
               Curriculum Vitae
             </div>
-            <h1 class="text-3xl md:text-4xl font-bold text-[#f8fafc]">Resume</h1>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Resume</h1>
           </div>
           <a 
             href="#"
-            class="px-4 py-2 bg-[#3b82f6] hover:bg-[#2563eb] text-white rounded-lg transition-colors flex items-center group"
+            class="px-4 py-2 bg-black hover:bg-gray-800 text-white rounded-lg transition-colors flex items-center group"
             download
           >
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 group-hover:translate-y-0.5 transition-transform" viewBox="0 0 20 20" fill="currentColor">
@@ -117,39 +117,39 @@ const resume = {
           </a>
         </div>
         
-        <div class="mb-12 bg-[#1e293b] border border-[#334155] rounded-xl p-8 shadow-lg relative overflow-hidden">
-          <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-[#3b82f6] opacity-20 rounded-full blur-xl"></div>
+        <div class="mb-12 bg-white border border-gray-200 rounded-xl p-8 shadow-lg relative overflow-hidden">
+          <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-gray-100 opacity-50 rounded-full blur-xl"></div>
           
           <div class="relative z-10">
-            <h2 class="text-2xl font-bold mb-2 text-[#f8fafc]">{resume.name}</h2>
-            <p class="text-xl text-[#94a3b8] mb-4">{resume.title}</p>
-            <div class="flex flex-wrap gap-4 text-[#cbd5e1]">
+            <h2 class="text-2xl font-bold mb-2 text-gray-900">{resume.name}</h2>
+            <p class="text-xl text-gray-600 mb-4">{resume.title}</p>
+            <div class="flex flex-wrap gap-4 text-gray-600">
               <span class="flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-[#60a5fa]" viewBox="0 0 20 20" fill="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-gray-800" viewBox="0 0 20 20" fill="currentColor">
                   <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                   <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
                 </svg>
                 <span>{resume.contact.email}</span>
               </span>
               <span class="flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-[#60a5fa]" viewBox="0 0 20 20" fill="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-gray-800" viewBox="0 0 20 20" fill="currentColor">
                   <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                 </svg>
                 <span>{resume.contact.phone}</span>
               </span>
               <span class="flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-[#60a5fa]" viewBox="0 0 20 20" fill="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-gray-800" viewBox="0 0 20 20" fill="currentColor">
                   <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
                 </svg>
                 <span>{resume.contact.location}</span>
               </span>
-              <a href={`https://${resume.contact.linkedin}`} target="_blank" rel="noopener noreferrer" class="text-[#60a5fa] hover:text-[#93c5fd] transition-colors flex items-center">
+              <a href={`https://${resume.contact.linkedin}`} target="_blank" rel="noopener noreferrer" class="text-black hover:text-gray-600 transition-colors flex items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
                 </svg>
                 <span>{resume.contact.linkedin}</span>
               </a>
-              <a href={`https://${resume.contact.website}`} target="_blank" rel="noopener noreferrer" class="text-[#60a5fa] hover:text-[#93c5fd] transition-colors flex items-center">
+              <a href={`https://${resume.contact.website}`} target="_blank" rel="noopener noreferrer" class="text-black hover:text-gray-600 transition-colors flex items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
                   <path fill-rule="evenodd" d="M4.083 9h1.946c.089-1.546.383-2.97.837-4.118A6.004 6.004 0 004.083 9zM10 2a8 8 0 100 16 8 8 0 000-16zm0 2c-.076 0-.232.032-.465.262-.238.234-.497.623-.737 1.182-.389.907-.673 2.142-.766 3.556h3.936c-.093-1.414-.377-2.649-.766-3.556-.24-.56-.5-.948-.737-1.182C10.232 4.032 10.076 4 10 4zm3.971 5c-.089-1.546-.383-2.97-.837-4.118A6.004 6.004 0 0115.917 9h-1.946zm-2.003 2H8.032c.093 1.414.377 2.649.766 3.556.24.56.5.948.737 1.182.233.23.389.262.465.262.076 0 .232-.032.465-.262.238-.234.498-.623.737-1.182.389-.907.673-2.142.766-3.556zm1.166 4.118c.454-1.147.748-2.572.837-4.118h1.946a6.004 6.004 0 01-2.783 4.118zm-6.268 0C6.412 13.97 6.118 12.546 6.03 11H4.083a6.004 6.004 0 002.783 4.118z" clip-rule="evenodd" />
                 </svg>
@@ -161,26 +161,26 @@ const resume = {
         
         <div class="mb-12">
           <div class="flex items-center mb-6">
-            <h3 class="text-xl font-bold text-[#f8fafc]">Experience</h3>
-            <div class="flex-grow ml-4 h-px bg-gradient-to-r from-[#3b82f6] to-transparent"></div>
+            <h3 class="text-xl font-bold text-gray-900">Experience</h3>
+            <div class="flex-grow ml-4 h-px bg-gradient-to-r from-black to-transparent"></div>
           </div>
           
           <div class="space-y-10">
             {resume.experience.map((job, index) => (
-              <div class="bg-[#1e293b] border border-[#334155] rounded-xl p-6 shadow-lg relative">
-                <div class={`absolute -left-3 top-5 w-6 h-6 rounded-full flex items-center justify-center z-20 ${index === 0 ? 'bg-[#3b82f6]' : 'bg-[#475569]'}`}>
-                  <div class="w-2 h-2 rounded-full bg-[#f8fafc]"></div>
+              <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-lg relative">
+                <div class={`absolute -left-3 top-5 w-6 h-6 rounded-full flex items-center justify-center z-20 ${index === 0 ? 'bg-black' : 'bg-gray-400'}`}>
+                  <div class="w-2 h-2 rounded-full bg-white"></div>
                 </div>
                 {index < resume.experience.length - 1 && (
-                  <div class="absolute -left-0 top-11 bottom-0 w-px bg-[#475569] -mb-10"></div>
+                  <div class="absolute -left-0 top-11 bottom-0 w-px bg-gray-300 -mb-10"></div>
                 )}
                 
                 <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3">
                   <div>
-                    <h4 class="text-lg font-semibold text-[#f8fafc]">{job.position}</h4>
-                    <p class="text-[#60a5fa] font-medium">{job.company}</p>
+                    <h4 class="text-lg font-semibold text-gray-900">{job.position}</h4>
+                    <p class="text-black font-medium">{job.company}</p>
                   </div>
-                  <span class="text-[#94a3b8] text-sm mt-1 md:mt-0 md:text-right flex items-center md:ml-4">
+                  <span class="text-gray-500 text-sm mt-1 md:mt-0 md:text-right flex items-center md:ml-4">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 inline" viewBox="0 0 20 20" fill="currentColor">
                       <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
                     </svg>
@@ -193,10 +193,10 @@ const resume = {
                   </span>
                 </div>
                 
-                <ul class="space-y-2 text-[#cbd5e1] mt-4">
+                <ul class="space-y-2 text-gray-700 mt-4">
                   {job.achievements.map(achievement => (
                     <li class="flex items-start">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#60a5fa] mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-black mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
                       </svg>
                       <span>{achievement}</span>
@@ -210,26 +210,26 @@ const resume = {
         
         <div class="mb-12">
           <div class="flex items-center mb-6">
-            <h3 class="text-xl font-bold text-[#f8fafc]">Education</h3>
-            <div class="flex-grow ml-4 h-px bg-gradient-to-r from-[#3b82f6] to-transparent"></div>
+            <h3 class="text-xl font-bold text-gray-900">Education</h3>
+            <div class="flex-grow ml-4 h-px bg-gradient-to-r from-black to-transparent"></div>
           </div>
           
           <div class="space-y-6">
             {resume.education.map((edu, index) => (
-              <div class="bg-[#1e293b] border border-[#334155] rounded-xl p-6 shadow-lg relative">
-                <div class={`absolute -left-3 top-5 w-6 h-6 rounded-full flex items-center justify-center z-20 ${index === 0 ? 'bg-[#3b82f6]' : 'bg-[#475569]'}`}>
-                  <div class="w-2 h-2 rounded-full bg-[#f8fafc]"></div>
+              <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-lg relative">
+                <div class={`absolute -left-3 top-5 w-6 h-6 rounded-full flex items-center justify-center z-20 ${index === 0 ? 'bg-black' : 'bg-gray-400'}`}>
+                  <div class="w-2 h-2 rounded-full bg-white"></div>
                 </div>
                 {index < resume.education.length - 1 && (
-                  <div class="absolute -left-0 top-11 bottom-0 w-px bg-[#475569] -mb-6"></div>
+                  <div class="absolute -left-0 top-11 bottom-0 w-px bg-gray-300 -mb-6"></div>
                 )}
                 
                 <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
                   <div>
-                    <h4 class="text-lg font-semibold text-[#f8fafc]">{edu.degree}</h4>
-                    <p class="text-[#60a5fa]">{edu.institution}</p>
+                    <h4 class="text-lg font-semibold text-gray-900">{edu.degree}</h4>
+                    <p class="text-black">{edu.institution}</p>
                   </div>
-                  <span class="text-[#94a3b8] text-sm mt-1 md:mt-0 md:text-right flex items-center md:ml-4">
+                  <span class="text-gray-500 text-sm mt-1 md:mt-0 md:text-right flex items-center md:ml-4">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 inline" viewBox="0 0 20 20" fill="currentColor">
                       <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
                     </svg>
@@ -241,7 +241,7 @@ const resume = {
                     {edu.location}
                   </span>
                 </div>
-                <p class="text-[#cbd5e1] mt-2">{edu.description}</p>
+                <p class="text-gray-700 mt-2">{edu.description}</p>
               </div>
             ))}
           </div>
@@ -250,24 +250,24 @@ const resume = {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           <div>
             <div class="flex items-center mb-6">
-              <h3 class="text-xl font-bold text-[#f8fafc]">Technical Skills</h3>
-              <div class="flex-grow ml-4 h-px bg-gradient-to-r from-[#3b82f6] to-transparent"></div>
+              <h3 class="text-xl font-bold text-gray-900">Technical Skills</h3>
+              <div class="flex-grow ml-4 h-px bg-gradient-to-r from-black to-transparent"></div>
             </div>
-            <div class="flex flex-wrap gap-2 bg-[#1e293b] border border-[#334155] rounded-xl p-6 shadow-lg">
+            <div class="flex flex-wrap gap-2 bg-white border border-gray-200 rounded-xl p-6 shadow-lg">
               {resume.skills.technical.map(skill => (
-                <span class="px-3 py-1 bg-[#0c4a6e] bg-opacity-30 rounded-full text-[#38bdf8] text-sm border border-[#0e7490] border-opacity-20">{skill}</span>
+                <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-800 text-sm border border-gray-200">{skill}</span>
               ))}
             </div>
           </div>
           
           <div>
             <div class="flex items-center mb-6">
-              <h3 class="text-xl font-bold text-[#f8fafc]">Languages</h3>
-              <div class="flex-grow ml-4 h-px bg-gradient-to-r from-[#3b82f6] to-transparent"></div>
+              <h3 class="text-xl font-bold text-gray-900">Languages</h3>
+              <div class="flex-grow ml-4 h-px bg-gradient-to-r from-black to-transparent"></div>
             </div>
-            <div class="flex flex-wrap gap-2 bg-[#1e293b] border border-[#334155] rounded-xl p-6 shadow-lg">
+            <div class="flex flex-wrap gap-2 bg-white border border-gray-200 rounded-xl p-6 shadow-lg">
               {resume.skills.languages.map(language => (
-                <span class="px-3 py-1 bg-[#4c1d95] bg-opacity-30 rounded-full text-[#a78bfa] text-sm border border-[#6d28d9] border-opacity-20">{language}</span>
+                <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-800 text-sm border border-gray-200">{language}</span>
               ))}
             </div>
           </div>
@@ -275,17 +275,17 @@ const resume = {
         
         <div>
           <div class="flex items-center mb-6">
-            <h3 class="text-xl font-bold text-[#f8fafc]">Projects</h3>
-            <div class="flex-grow ml-4 h-px bg-gradient-to-r from-[#3b82f6] to-transparent"></div>
+            <h3 class="text-xl font-bold text-gray-900">Projects</h3>
+            <div class="flex-grow ml-4 h-px bg-gradient-to-r from-black to-transparent"></div>
           </div>
           
           <div class="space-y-6">
             {resume.projects.map(project => (
-              <div class="bg-[#1e293b] border border-[#334155] rounded-xl p-6 shadow-lg">
+              <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-lg">
                 <div class="flex flex-col md:flex-row md:items-baseline mb-3">
-                  <h4 class="text-lg font-semibold text-[#f8fafc] mr-2">
+                  <h4 class="text-lg font-semibold text-gray-900 mr-2">
                     {project.link ? 
-                      <a href={project.link} target="_blank" rel="noopener noreferrer" class="text-[#60a5fa] hover:text-[#93c5fd] transition-colors flex items-center">
+                      <a href={project.link} target="_blank" rel="noopener noreferrer" class="text-black hover:text-gray-600 transition-colors flex items-center">
                         {project.title}
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" viewBox="0 0 20 20" fill="currentColor">
                           <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
@@ -295,12 +295,12 @@ const resume = {
                       project.title
                     }
                   </h4>
-                  <span class="text-[#94a3b8] text-sm">{project.technologies}</span>
+                  <span class="text-gray-500 text-sm">{project.technologies}</span>
                 </div>
-                <ul class="space-y-2 text-[#cbd5e1]">
+                <ul class="space-y-2 text-gray-700">
                   {project.description.map(desc => (
                     <li class="flex items-start">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#60a5fa] mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-black mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
                       </svg>
                       <span>{desc}</span>
