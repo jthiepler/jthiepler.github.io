@@ -113,7 +113,6 @@ export default {
       lang: 'vue'
     }
   },
-  // Add other project details here
   {
     title: "Personal Finance Tracker",
     description: "A comprehensive financial tracking tool that helps users monitor expenses, create budgets, and visualize spending patterns.",
@@ -156,7 +155,11 @@ export default {
   }
 ];
 
+// Define getStaticPaths with explicit projects reference
 export function getStaticPaths() {
+  // In Astro, getStaticPaths must be defined at the module level
+  // and must not reference variables that might not be available during SSG
+  // projects is defined above in the frontmatter section
   return projects.map(project => ({
     params: { slug: project.slug },
     props: { project },
