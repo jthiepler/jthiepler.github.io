@@ -1,0 +1,239 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+
+// Sample projects data - in a real implementation, this would come from a CMS or data file
+const projects = [
+  {
+    title: "E-commerce Dashboard",
+    description: "A fully responsive dashboard for e-commerce retailers featuring real-time analytics, inventory management, and customer insights.",
+    fullDescription: "This e-commerce dashboard provides retailers with a comprehensive view of their business performance. The dashboard includes modules for sales analytics, inventory management, customer insights, and order processing. Built with React, Redux, and Tailwind CSS, it offers a seamless user experience across devices.",
+    image: "/images/featured-project.jpg",
+    slug: "ecommerce-dashboard",
+    technologies: ["React", "Redux", "Tailwind CSS", "Chart.js", "Node.js", "Express"],
+    demoLink: "https://example.com/demo",
+    githubLink: "https://github.com/example/ecommerce-dashboard",
+    codeSnippet: {
+      code: `// Sample React component for Sales Overview
+import React from 'react';
+import { Line } from 'react-chartjs-2';
+import { formatCurrency } from '../utils/formatters';
+
+const SalesOverview = ({ data }) => {
+  const chartData = {
+    labels: data.map(item => item.date),
+    datasets: [
+      {
+        label: 'Daily Sales',
+        data: data.map(item => item.amount),
+        borderColor: '#0284c7',
+        backgroundColor: 'rgba(2, 132, 199, 0.1)',
+        tension: 0.4
+      }
+    ]
+  };
+  
+  const totalSales = data.reduce((sum, item) => sum + item.amount, 0);
+  
+  return (
+    <div className="bg-white p-6 rounded-lg shadow-sm">
+      <h3 className="text-xl font-semibold mb-4">Sales Overview</h3>
+      <div className="mb-6">
+        <p className="text-gray-500 text-sm">Total Sales</p>
+        <p className="text-3xl font-bold">{formatCurrency(totalSales)}</p>
+      </div>
+      <div className="h-64">
+        <Line data={chartData} options={{ maintainAspectRatio: false }} />
+      </div>
+    </div>
+  );
+};
+
+export default SalesOverview;`,
+      lang: 'jsx'
+    }
+  },
+  {
+    title: "Recipe App",
+    description: "A mobile-first recipe application that allows users to search, save, and share their favorite recipes with meal planning features.",
+    fullDescription: "The Recipe App is designed for food enthusiasts who want to discover, save, and share recipes. Users can search for recipes by ingredients, dietary restrictions, or meal types. The app includes features for creating shopping lists, planning weekly meals, and sharing favorite recipes on social media.",
+    image: "/images/project-2.jpg",
+    slug: "recipe-app",
+    technologies: ["Vue.js", "Vuex", "Firebase", "Tailwind CSS", "Progressive Web App"],
+    demoLink: "https://example.com/demo",
+    githubLink: "https://github.com/example/recipe-app",
+    codeSnippet: {
+      code: `<!-- Vue Component for Recipe Card -->
+<template>
+  <div class="recipe-card" @click="viewRecipe">
+    <div class="image-container">
+      <img :src="recipe.image" :alt="recipe.title" />
+      <div class="save-button" @click.stop="toggleSave">
+        <i :class="isSaved ? 'fas fa-bookmark' : 'far fa-bookmark'"></i>
+      </div>
+    </div>
+    <div class="recipe-info">
+      <h3>{{ recipe.title }}</h3>
+      <div class="recipe-meta">
+        <span><i class="far fa-clock"></i> {{ recipe.cookTime }} min</span>
+        <span><i class="fas fa-fire"></i> {{ recipe.calories }} cal</span>
+      </div>
+      <div class="recipe-tags">
+        <span v-for="tag in recipe.tags" :key="tag" class="tag">
+          {{ tag }}
+        </span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  props: {
+    recipe: {
+      type: Object,
+      required: true
+    }
+  },
+  computed: {
+    isSaved() {
+      return this.$store.getters.isSaved(this.recipe.id);
+    }
+  },
+  methods: {
+    viewRecipe() {
+      this.$router.push({ name: 'recipe-detail', params: { id: this.recipe.id } });
+    },
+    toggleSave() {
+      this.$store.dispatch('toggleSaveRecipe', this.recipe.id);
+    }
+  }
+}
+</script>`,
+      lang: 'vue'
+    }
+  },
+  // Add other project details here
+  {
+    title: "Personal Finance Tracker",
+    description: "A comprehensive financial tracking tool that helps users monitor expenses, create budgets, and visualize spending patterns.",
+    fullDescription: "This Personal Finance Tracker helps users gain control over their finances by tracking income, expenses, and savings goals. The application provides visual representations of spending patterns, budget utilization, and financial progress over time.",
+    image: "/images/project-3.jpg",
+    slug: "finance-tracker",
+    technologies: ["React", "D3.js", "Firebase", "Material UI", "Express"],
+    demoLink: "https://example.com/demo",
+    githubLink: "https://github.com/example/finance-tracker"
+  },
+  {
+    title: "Weather Forecast",
+    description: "A sleek weather application providing current conditions and forecasts with beautiful visualizations of meteorological data.",
+    fullDescription: "The Weather Forecast app delivers accurate and visually appealing weather information to users. It features current conditions, hourly forecasts, and 7-day outlooks with detailed meteorological data. The app uses geolocation to provide localized forecasts and allows users to save multiple locations.",
+    image: "/images/project-4.jpg",
+    slug: "weather-app",
+    technologies: ["JavaScript", "OpenWeather API", "CSS3", "HTML5", "Local Storage"],
+    demoLink: "https://example.com/demo",
+    githubLink: "https://github.com/example/weather-app"
+  },
+  {
+    title: "Task Management System",
+    description: "A collaborative project management tool for teams with task assignment, progress tracking, and deadline management.",
+    fullDescription: "This Task Management System enhances team productivity by organizing projects into manageable tasks. It includes features for assigning responsibilities, tracking progress, setting priorities, and managing deadlines. Teams can collaborate effectively with shared workspaces and real-time updates.",
+    image: "/images/project-5.jpg",
+    slug: "task-manager",
+    technologies: ["Angular", "TypeScript", "Node.js", "MongoDB", "Socket.io"],
+    demoLink: "https://example.com/demo",
+    githubLink: "https://github.com/example/task-manager"
+  },
+  {
+    title: "Fitness Tracker",
+    description: "A health and fitness application for tracking workouts, setting goals, and monitoring progress with data visualization.",
+    fullDescription: "The Fitness Tracker application helps users achieve their health and fitness goals by tracking workouts, monitoring progress, and visualizing fitness data. Users can create custom workout routines, log exercises, and track key metrics like weight, body measurements, and personal records.",
+    image: "/images/project-6.jpg",
+    slug: "fitness-tracker",
+    technologies: ["React Native", "Firebase", "Redux", "Victory Charts", "Expo"],
+    demoLink: "https://example.com/demo",
+    githubLink: "https://github.com/example/fitness-tracker"
+  }
+];
+
+export function getStaticPaths() {
+  return projects.map(project => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<Layout title={`${project.title} | Portfolio`} description={project.description}>
+  <article class="py-12 md:py-16">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="mb-12">
+          <h1 class="text-3xl md:text-4xl font-bold mb-4">{project.title}</h1>
+          <p class="text-xl text-gray-600 mb-8">{project.description}</p>
+          
+          <div class="rounded-xl overflow-hidden mb-8">
+            <img 
+              src={project.image} 
+              alt={project.title}
+              class="w-full h-auto"
+            />
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div class="col-span-2">
+            <h2 class="text-2xl font-semibold mb-4">Project Overview</h2>
+            <p class="text-gray-700 mb-6">{project.fullDescription}</p>
+            
+            {project.codeSnippet && (
+              <div class="mt-8">
+                <h2 class="text-2xl font-semibold mb-4">Code Snippets</h2>
+                <CodeBlock 
+                  code={project.codeSnippet.code} 
+                  lang={project.codeSnippet.lang} 
+                />
+              </div>
+            )}
+          </div>
+          
+          <div class="bg-gray-50 p-6 rounded-lg h-fit">
+            <h3 class="text-xl font-semibold mb-4">Technologies Used</h3>
+            <ul class="flex flex-wrap gap-2 mb-8">
+              {project.technologies.map(tech => (
+                <li class="px-3 py-1 bg-gray-200 rounded-full text-sm">{tech}</li>
+              ))}
+            </ul>
+            
+            <div class="space-y-4">
+              {project.demoLink && (
+                <a href={project.demoLink} target="_blank" rel="noopener noreferrer" 
+                   class="block w-full px-4 py-2 bg-dark text-white rounded-md text-center hover:bg-gray-800 transition-colors">
+                  View Live Demo
+                </a>
+              )}
+              
+              {project.githubLink && (
+                <a href={project.githubLink} target="_blank" rel="noopener noreferrer"
+                   class="block w-full px-4 py-2 border border-dark text-dark rounded-md text-center hover:bg-gray-100 transition-colors">
+                  View on GitHub
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+        
+        <div class="border-t border-gray-200 pt-8">
+          <a href="/projects" class="inline-flex items-center text-gray-600 hover:text-dark transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M9.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L7.414 9H15a1 1 0 110 2H7.414l2.293 2.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+            </svg>
+            Back to Projects
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>

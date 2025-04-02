@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+// Featured project for the homepage
+const featuredProject = {
+  title: "E-commerce Dashboard",
+  description: "A fully responsive dashboard for e-commerce retailers featuring real-time analytics, inventory management, and customer insights.",
+  image: "/images/featured-project.jpg",
+  slug: "ecommerce-dashboard",
+};
+---
+
+<Layout title="Portfolio | Home">
+  <section class="py-16 md:py-24">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Hello, I'm a Web Developer</h1>
+        <p class="text-xl text-gray-600">I create elegant, responsive websites with clean, efficient code.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold mb-12 text-center">Featured Project</h2>
+        <div class="max-w-3xl mx-auto">
+          <ProjectCard
+            title={featuredProject.title}
+            description={featuredProject.description}
+            image={featuredProject.image}
+            slug={featuredProject.slug}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="py-16">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl font-bold mb-6">Let's Work Together</h2>
+        <p class="text-xl text-gray-600 mb-8">Interested in collaborating on a project? Check out my work and get in touch.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="/projects" class="px-6 py-3 bg-dark text-white rounded-md hover:bg-gray-800 transition-colors">
+            View Projects
+          </a>
+          <a href="/contact" class="px-6 py-3 border border-dark text-dark rounded-md hover:bg-gray-100 transition-colors">
+            Contact Me
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

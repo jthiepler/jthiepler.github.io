@@ -1,0 +1,26 @@
+---
+import { getHighlighter } from 'shiki';
+
+interface Props {
+  code: string;
+  lang: string;
+}
+
+const { code, lang } = Astro.props;
+
+// Initialize shiki highlighter
+const highlighter = await getHighlighter({
+  theme: 'github-dark',
+  langs: [lang],
+});
+
+// Highlight the code
+const html = highlighter.codeToHtml(code, { lang });
+---
+
+<div class="my-4 rounded-lg overflow-hidden">
+  <div class="bg-gray-800 text-gray-200 px-4 py-2 text-sm">
+    {lang}
+  </div>
+  <div class="text-sm" set:html={html} />
+</div>

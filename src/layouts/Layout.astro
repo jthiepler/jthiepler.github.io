@@ -1,0 +1,82 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Portfolio website showcasing my projects and resume." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-light text-dark min-h-screen flex flex-col">
+    <header class="py-6 border-b border-gray-200">
+      <div class="container mx-auto px-4 md:px-6">
+        <nav class="flex justify-between items-center">
+          <a href="/" class="text-xl font-bold">Portfolio</a>
+          <div class="hidden md:flex gap-8">
+            <a href="/" class="hover:text-gray-600 transition-colors">Home</a>
+            <a href="/projects" class="hover:text-gray-600 transition-colors">Projects</a>
+            <a href="/resume" class="hover:text-gray-600 transition-colors">Resume</a>
+            <a href="/about" class="hover:text-gray-600 transition-colors">About</a>
+            <a href="/contact" class="hover:text-gray-600 transition-colors">Contact</a>
+          </div>
+          <button class="md:hidden" aria-label="Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+    
+    <main class="flex-grow">
+      <slot />
+    </main>
+    
+    <footer class="py-8 border-t border-gray-200 mt-auto">
+      <div class="container mx-auto px-4 md:px-6 text-center text-gray-500">
+        <p>&copy; {new Date().getFullYear()} Portfolio. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --color-text: #000000;
+    --color-bg: #ffffff;
+  }
+  
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    background: var(--color-bg);
+    min-height: 100vh;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>

@@ -1,0 +1,167 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Sample resume data - in a real implementation, this would come from a CMS or data file
+const resume = {
+  name: "Your Name",
+  title: "Full Stack Developer",
+  summary: "Experienced web developer with a passion for creating elegant, user-friendly applications. Specializing in modern front-end frameworks and scalable back-end solutions.",
+  experience: [
+    {
+      company: "Tech Innovations Inc.",
+      position: "Senior Web Developer",
+      period: "2022 - Present",
+      description: "Lead development for client projects, focusing on React applications with Node.js backends. Implemented CI/CD pipelines and mentored junior developers.",
+      achievements: [
+        "Reduced application load time by 45% through code optimization",
+        "Implemented a component library used across multiple projects",
+        "Led adoption of TypeScript across the organization"
+      ]
+    },
+    {
+      company: "Digital Solutions LLC",
+      position: "Web Developer",
+      period: "2019 - 2022",
+      description: "Developed and maintained e-commerce platforms and corporate websites for various clients using React, Vue.js, and WordPress.",
+      achievements: [
+        "Created a custom e-commerce solution that increased client conversion by 28%",
+        "Integrated payment processing systems for international merchants",
+        "Optimized database queries resulting in 60% faster data retrieval"
+      ]
+    },
+    {
+      company: "StartUp Studio",
+      position: "Junior Developer",
+      period: "2017 - 2019",
+      description: "Built responsive websites and web applications for startup clients. Focused on front-end development using HTML, CSS, and JavaScript.",
+      achievements: [
+        "Developed mobile-first designs for 15+ client websites",
+        "Implemented accessibility improvements across all projects",
+        "Created interactive data visualizations using D3.js"
+      ]
+    }
+  ],
+  education: [
+    {
+      institution: "University of Technology",
+      degree: "M.S. in Computer Science",
+      period: "2015 - 2017",
+      description: "Specialized in web technologies and distributed systems."
+    },
+    {
+      institution: "State University",
+      degree: "B.S. in Software Engineering",
+      period: "2011 - 2015",
+      description: "Graduated with honors. Relevant coursework included database systems, algorithms, and user interface design."
+    }
+  ],
+  skills: {
+    technical: [
+      "JavaScript/TypeScript", "React", "Vue.js", "Node.js", "Express", 
+      "HTML5/CSS3", "Tailwind CSS", "GraphQL", "REST APIs",
+      "MongoDB", "PostgreSQL", "Git/GitHub", "Docker", "AWS"
+    ],
+    soft: [
+      "Problem Solving", "Team Leadership", "Communication", 
+      "Project Management", "Agile Methodologies"
+    ]
+  },
+  certifications: [
+    "AWS Certified Developer - Associate",
+    "Google Professional Cloud Developer",
+    "MongoDB Certified Developer"
+  ]
+};
+---
+
+<Layout title="Resume | Portfolio" description="Professional resume and qualifications">
+  <section class="py-16">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="flex justify-between items-center mb-12">
+          <h1 class="text-3xl md:text-4xl font-bold">Resume</h1>
+          <a 
+            href="#"
+            class="px-4 py-2 bg-dark text-white rounded-md hover:bg-gray-800 transition-colors flex items-center"
+            download
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+            Download PDF
+          </a>
+        </div>
+        
+        <div class="mb-12">
+          <h2 class="text-2xl font-bold mb-2">{resume.name}</h2>
+          <p class="text-xl text-gray-600 mb-4">{resume.title}</p>
+          <p class="text-gray-700">{resume.summary}</p>
+        </div>
+        
+        <div class="mb-12">
+          <h3 class="text-xl font-bold mb-6 pb-2 border-b border-gray-200">Experience</h3>
+          <div class="space-y-8">
+            {resume.experience.map(job => (
+              <div>
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                  <h4 class="text-lg font-semibold">{job.position} | {job.company}</h4>
+                  <span class="text-gray-500 mt-1 md:mt-0">{job.period}</span>
+                </div>
+                <p class="text-gray-700 mb-3">{job.description}</p>
+                <ul class="list-disc list-inside space-y-1 text-gray-700">
+                  {job.achievements.map(achievement => (
+                    <li>{achievement}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+        
+        <div class="mb-12">
+          <h3 class="text-xl font-bold mb-6 pb-2 border-b border-gray-200">Education</h3>
+          <div class="space-y-6">
+            {resume.education.map(edu => (
+              <div>
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                  <h4 class="text-lg font-semibold">{edu.degree} | {edu.institution}</h4>
+                  <span class="text-gray-500 mt-1 md:mt-0">{edu.period}</span>
+                </div>
+                <p class="text-gray-700">{edu.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+          <div>
+            <h3 class="text-xl font-bold mb-4 pb-2 border-b border-gray-200">Technical Skills</h3>
+            <div class="flex flex-wrap gap-2">
+              {resume.skills.technical.map(skill => (
+                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">{skill}</span>
+              ))}
+            </div>
+          </div>
+          
+          <div>
+            <h3 class="text-xl font-bold mb-4 pb-2 border-b border-gray-200">Soft Skills</h3>
+            <div class="flex flex-wrap gap-2">
+              {resume.skills.soft.map(skill => (
+                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">{skill}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-bold mb-4 pb-2 border-b border-gray-200">Certifications</h3>
+          <ul class="list-disc list-inside space-y-1 text-gray-700">
+            {resume.certifications.map(cert => (
+              <li>{cert}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

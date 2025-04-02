@@ -1,0 +1,65 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+// Sample projects data - in a real implementation, this would come from a CMS or data file
+const projects = [
+  {
+    title: "E-commerce Dashboard",
+    description: "A fully responsive dashboard for e-commerce retailers featuring real-time analytics, inventory management, and customer insights.",
+    image: "/images/featured-project.jpg",
+    slug: "ecommerce-dashboard",
+  },
+  {
+    title: "Recipe App",
+    description: "A mobile-first recipe application that allows users to search, save, and share their favorite recipes with meal planning features.",
+    image: "/images/project-2.jpg",
+    slug: "recipe-app",
+  },
+  {
+    title: "Personal Finance Tracker",
+    description: "A comprehensive financial tracking tool that helps users monitor expenses, create budgets, and visualize spending patterns.",
+    image: "/images/project-3.jpg",
+    slug: "finance-tracker",
+  },
+  {
+    title: "Weather Forecast",
+    description: "A sleek weather application providing current conditions and forecasts with beautiful visualizations of meteorological data.",
+    image: "/images/project-4.jpg",
+    slug: "weather-app",
+  },
+  {
+    title: "Task Management System",
+    description: "A collaborative project management tool for teams with task assignment, progress tracking, and deadline management.",
+    image: "/images/project-5.jpg",
+    slug: "task-manager",
+  },
+  {
+    title: "Fitness Tracker",
+    description: "A health and fitness application for tracking workouts, setting goals, and monitoring progress with data visualization.",
+    image: "/images/project-6.jpg",
+    slug: "fitness-tracker",
+  },
+];
+---
+
+<Layout title="Projects | Portfolio" description="Explore my portfolio of web development projects">
+  <section class="py-16">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="max-w-5xl mx-auto">
+        <h1 class="text-3xl md:text-4xl font-bold mb-8 text-center">My Projects</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map(project => (
+            <ProjectCard 
+              title={project.title}
+              description={project.description}
+              image={project.image}
+              slug={project.slug}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
