@@ -1,80 +1,98 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-// Sample resume data - in a real implementation, this would come from a CMS or data file
+// Joshua Hiepler's resume data
 const resume = {
-  name: "Your Name",
-  title: "Full Stack Developer",
-  summary: "Experienced web developer with a passion for creating elegant, user-friendly applications. Specializing in modern front-end frameworks and scalable back-end solutions.",
+  name: "Joshua Travis Hiepler",
+  title: "NLP Data Scientist",
+  contact: {
+    phone: "+33 7 52 04 99 75",
+    email: "jt@hiepler.name",
+    linkedin: "linkedin.com/in/jthiepler",
+    website: "jthiepler.com",
+    location: "Paris, France"
+  },
   experience: [
     {
-      company: "Tech Innovations Inc.",
-      position: "Senior Web Developer",
-      period: "2022 - Present",
-      description: "Lead development for client projects, focusing on React applications with Node.js backends. Implemented CI/CD pipelines and mentored junior developers.",
+      company: "QuantCube Technology",
+      position: "NLP Data Scientist",
+      period: "Jan. 2023 - Present",
+      location: "Paris, France",
       achievements: [
-        "Reduced application load time by 45% through code optimization",
-        "Implemented a component library used across multiple projects",
-        "Led adoption of TypeScript across the organization"
+        "Led prototype-to-production RAG pipeline that cut analyst report preparation time by 90%; currently directing small team to scale solution across multiple financial indicators.",
+        "Optimised open-source LLMs to run at 2x inference speed using AWQ quantization and vLLM.",
+        "Developed LLM pipeline in 4-person team to extract financial knowledge graphs from news articles, enabling real-time mapping of relationships between 1000+ companies to uncover market trends.",
+        "Engineered scalable NER pipeline processing 30K+ daily news articles across 10 languages; reduced compute costs by 60% while maintaining >90% accuracy using spaCy/Transformers.",
+        "Fine-tuned BERT sentiment classification models for financial news analysis using PyTorch, beating leading open-source models by >10% in Russian and German."
       ]
     },
     {
-      company: "Digital Solutions LLC",
-      position: "Web Developer",
-      period: "2019 - 2022",
-      description: "Developed and maintained e-commerce platforms and corporate websites for various clients using React, Vue.js, and WordPress.",
+      company: "QuantCube Technology",
+      position: "NLP Data Scientist Intern",
+      period: "Jul. 2022 - Dec. 2022",
+      location: "Paris, France",
       achievements: [
-        "Created a custom e-commerce solution that increased client conversion by 28%",
-        "Integrated payment processing systems for international merchants",
-        "Optimized database queries resulting in 60% faster data retrieval"
+        "Developed a streamlined BERT fine-tuning pipeline using HuggingFace Trainer and PyTorch.",
+        "Engineered BERT-based sentiment classification pipeline, analyzing 100+ news articles daily to generate commodity trading signals via a custom trained CatBoost model."
       ]
     },
     {
-      company: "StartUp Studio",
-      position: "Junior Developer",
-      period: "2017 - 2019",
-      description: "Built responsive websites and web applications for startup clients. Focused on front-end development using HTML, CSS, and JavaScript.",
+      company: "Atos",
+      position: "Corporate Research Intern (Capstone Project - Data Science)",
+      period: "Jan. 2022 - Jun. 2022",
+      location: "Paris, France",
       achievements: [
-        "Developed mobile-first designs for 15+ client websites",
-        "Implemented accessibility improvements across all projects",
-        "Created interactive data visualizations using D3.js"
+        "Built ultrasound-based stroke detection model using LightGBM, reducing diagnosis time by 75%."
       ]
     }
   ],
   education: [
     {
-      institution: "University of Technology",
-      degree: "M.S. in Computer Science",
-      period: "2015 - 2017",
-      description: "Specialized in web technologies and distributed systems."
+      institution: "CentraleSupélec & ESSEC Business School",
+      degree: "MSc in Data Sciences & Business Analytics (With Distinction)",
+      period: "Sep. 2021 - Jun. 2022",
+      location: "Paris, France",
+      description: "Key courses: NLP, Advanced Deep Learning, Advanced Machine Learning, Big Data"
     },
     {
-      institution: "State University",
-      degree: "B.S. in Software Engineering",
-      period: "2011 - 2015",
-      description: "Graduated with honors. Relevant coursework included database systems, algorithms, and user interface design."
+      institution: "The University of Glasgow",
+      degree: "MA (SocSci)(Hons) in Economics & Psychology (First Class)",
+      period: "Sep. 2017 - Jun. 2021",
+      location: "Glasgow, UK",
+      description: "Key courses: Statistical Models, Econometrics, Game Theory, Quantitative Research. International Exchange: The University of Hong Kong (Sep. - Dec. 2019)"
     }
   ],
   skills: {
     technical: [
-      "JavaScript/TypeScript", "React", "Vue.js", "Node.js", "Express", 
-      "HTML5/CSS3", "Tailwind CSS", "GraphQL", "REST APIs",
-      "MongoDB", "PostgreSQL", "Git/GitHub", "Docker", "AWS"
+      "Python", "PyTorch", "Transformers", "LLMs (vLLM, AWQ)", "RAG (LangChain, Weaviate)", "spaCy",
+      "SQL", "AWS (EC2/S3/Athena)", "Docker", "MLflow", "pandas"
     ],
-    soft: [
-      "Problem Solving", "Team Leadership", "Communication", 
-      "Project Management", "Agile Methodologies"
+    languages: [
+      "German (Native)", "English (C2)", "French (A2/B1)"
     ]
   },
-  certifications: [
-    "AWS Certified Developer - Associate",
-    "Google Professional Cloud Developer",
-    "MongoDB Certified Developer"
+  projects: [
+    {
+      title: "AI Research Summarization Dashboard",
+      technologies: "Python, Gemini API, Streamlit",
+      description: [
+        "Built LLM-powered dashboard to keep up with high volume of current AI research and developments.",
+        "Queries research papers & newsletters via RSS and E-Mail to generate condensed daily summaries."
+      ]
+    },
+    {
+      title: "Neural Network Voice Classifier (Dissertation)",
+      technologies: "Python, Keras, Tensorflow, Librosa",
+      link: "https://github.com/jthiepler/voice-classifier",
+      description: [
+        "Implemented and trained neural network voice classifier from scratch, achieving 90% accuracy."
+      ]
+    }
   ]
 };
 ---
 
-<Layout title="Resume | Portfolio" description="Professional resume and qualifications">
+<Layout title="Resume | Joshua Hiepler" description="Joshua Hiepler's resume - NLP Data Scientist specialized in financial applications">
   <section class="py-16">
     <div class="container mx-auto px-4 md:px-6">
       <div class="max-w-4xl mx-auto">
@@ -95,7 +113,13 @@ const resume = {
         <div class="mb-12">
           <h2 class="text-2xl font-bold mb-2">{resume.name}</h2>
           <p class="text-xl text-gray-600 mb-4">{resume.title}</p>
-          <p class="text-gray-700">{resume.summary}</p>
+          <div class="flex flex-wrap gap-x-4 text-gray-700">
+            <span>{resume.contact.email}</span>
+            <span>{resume.contact.phone}</span>
+            <span>{resume.contact.location}</span>
+            <a href={`https://${resume.contact.linkedin}`} target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">{resume.contact.linkedin}</a>
+            <a href={`https://${resume.contact.website}`} target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">{resume.contact.website}</a>
+          </div>
         </div>
         
         <div class="mb-12">
@@ -105,10 +129,9 @@ const resume = {
               <div>
                 <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
                   <h4 class="text-lg font-semibold">{job.position} | {job.company}</h4>
-                  <span class="text-gray-500 mt-1 md:mt-0">{job.period}</span>
+                  <span class="text-gray-500 mt-1 md:mt-0">{job.period} | {job.location}</span>
                 </div>
-                <p class="text-gray-700 mb-3">{job.description}</p>
-                <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <ul class="list-disc list-inside space-y-1 text-gray-700 mt-2">
                   {job.achievements.map(achievement => (
                     <li>{achievement}</li>
                   ))}
@@ -124,9 +147,10 @@ const resume = {
             {resume.education.map(edu => (
               <div>
                 <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
-                  <h4 class="text-lg font-semibold">{edu.degree} | {edu.institution}</h4>
+                  <h4 class="text-lg font-semibold">{edu.degree}</h4>
                   <span class="text-gray-500 mt-1 md:mt-0">{edu.period}</span>
                 </div>
+                <p class="text-gray-700 mb-1">{edu.institution} | {edu.location}</p>
                 <p class="text-gray-700">{edu.description}</p>
               </div>
             ))}
@@ -144,22 +168,37 @@ const resume = {
           </div>
           
           <div>
-            <h3 class="text-xl font-bold mb-4 pb-2 border-b border-gray-200">Soft Skills</h3>
+            <h3 class="text-xl font-bold mb-4 pb-2 border-b border-gray-200">Languages</h3>
             <div class="flex flex-wrap gap-2">
-              {resume.skills.soft.map(skill => (
-                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">{skill}</span>
+              {resume.skills.languages.map(language => (
+                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">{language}</span>
               ))}
             </div>
           </div>
         </div>
         
         <div>
-          <h3 class="text-xl font-bold mb-4 pb-2 border-b border-gray-200">Certifications</h3>
-          <ul class="list-disc list-inside space-y-1 text-gray-700">
-            {resume.certifications.map(cert => (
-              <li>{cert}</li>
+          <h3 class="text-xl font-bold mb-4 pb-2 border-b border-gray-200">Projects</h3>
+          <div class="space-y-6">
+            {resume.projects.map(project => (
+              <div>
+                <div class="flex flex-col md:flex-row md:items-baseline mb-2">
+                  <h4 class="text-lg font-semibold mr-2">
+                    {project.link ? 
+                      <a href={project.link} target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">{project.title}</a> : 
+                      project.title
+                    }
+                  </h4>
+                  <span class="text-gray-600 text-sm">{project.technologies}</span>
+                </div>
+                <ul class="list-disc list-inside space-y-1 text-gray-700">
+                  {project.description.map(desc => (
+                    <li>{desc}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </div>
