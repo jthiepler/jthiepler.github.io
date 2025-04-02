@@ -623,7 +623,7 @@ const resume = {
     </div>
   </section>
 
-  <!-- Add smooth scrolling and mobile menu scripts -->
+  <!-- Add scripts for smooth scrolling, mobile menu, and logo animation -->
   <script>
     // Smooth scrolling
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -659,6 +659,26 @@ const resume = {
         mobileMenu.style.display = 'none';
         document.body.style.overflow = 'auto'; // Re-enable scrolling
       });
+      
+      // Logo typing animation
+      const logoText = document.getElementById('logo-text');
+      const cursor = document.getElementById('cursor');
+      const text = 'Joshua Hiepler';
+      let i = 0;
+      
+      // Start typing animation with a small delay
+      setTimeout(() => {
+        const typingInterval = setInterval(() => {
+          if (i < text.length) {
+            logoText.textContent += text.charAt(i);
+            i++;
+          } else {
+            clearInterval(typingInterval);
+            // After typing is complete, position cursor at the end and keep it blinking
+            cursor.classList.add('animate-blink');
+          }
+        }, 100); // adjust typing speed here (milliseconds)
+      }, 500); // delay before starting
     });
   </script>
 </Layout>
