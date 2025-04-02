@@ -30,30 +30,45 @@ const { title, description = "Portfolio website showcasing my projects and resum
             <span class="text-black ml-1">/&gt;</span>
           </a>
           <div class="hidden md:flex gap-6">
-            <a href="/" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
+            <a href="#home" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
               Home
               <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </a>
-            <a href="/resume" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
-              Resume
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
-            </a>
-            <a href="/about" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
+            <a href="#about" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
               About
               <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </a>
-            <a href="/contact" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
+            <a href="#resume" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
+              Resume
+              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="#contact" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
               Contact
               <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </a>
           </div>
-          <button class="md:hidden text-gray-800" aria-label="Menu">
+          <button id="mobileMenuButton" class="md:hidden text-gray-800" aria-label="Menu">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="3" y1="12" x2="21" y2="12"></line>
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
           </button>
+          
+          <div id="mobileMenu" class="fixed inset-0 bg-white z-50 hidden flex-col items-center justify-center">
+            <button id="closeMenuButton" class="absolute top-4 right-4 text-gray-800" aria-label="Close Menu">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            <div class="flex flex-col gap-8 text-center">
+              <a href="#home" class="text-xl font-medium text-gray-900 hover:text-black">Home</a>
+              <a href="#about" class="text-xl font-medium text-gray-900 hover:text-black">About</a>
+              <a href="#resume" class="text-xl font-medium text-gray-900 hover:text-black">Resume</a>
+              <a href="#contact" class="text-xl font-medium text-gray-900 hover:text-black">Contact</a>
+            </div>
+          </div>
         </nav>
       </div>
     </header>
