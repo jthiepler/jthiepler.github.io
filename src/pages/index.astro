@@ -663,28 +663,50 @@ const resume = {
       // Logo typing animation
       const logoText = document.getElementById('logo-text');
       const cursor = document.getElementById('cursor');
+      const cursorChar = document.getElementById('cursor-char');
+      const cursorContainer = document.getElementById('cursor-container');
       const text = 'Joshua Travis Hiepler';
       let i = 0;
       
-      // Remove animation class initially to hide cursor while waiting
-      cursor.classList.remove('animate-blink');
-      cursor.style.opacity = '0';
+      // Create blink animation dynamically
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes blink {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0; }
+        }
+        .cursor-blink {
+          animation: blink 1s ease-in-out infinite;
+        }
+      `;
+      document.head.appendChild(style);
       
       // Start typing animation with a small delay
       setTimeout(() => {
-        // Show cursor at the beginning of typing
-        cursor.style.opacity = '1';
-        
         const typingInterval = setInterval(() => {
           if (i < text.length) {
-            logoText.textContent += text.charAt(i);
+            // Display current character inside the cursor
+            cursorChar.textContent = text.charAt(i);
+            
+            // After a brief moment, move the character to the main text
+            setTimeout(() => {
+              logoText.textContent += text.charAt(i);
+              cursorChar.textContent = '';
+            }, 70);
+            
             i++;
           } else {
             clearInterval(typingInterval);
-            // After typing is complete, start the blinking animation
-            cursor.classList.add('animate-blink');
+            
+            // After typing is complete, move cursor to the right of the text with a space
+            cursorContainer.style.marginLeft = '0.5rem';
+            cursor.style.width = '0.5rem';
+            cursorChar.textContent = '';
+            
+            // Start blinking animation
+            cursor.classList.add('cursor-blink');
           }
-        }, 100); // adjust typing speed here (milliseconds)
+        }, 150); // adjust typing speed here (milliseconds)
       }, 500); // delay before starting
     });
   </script>
