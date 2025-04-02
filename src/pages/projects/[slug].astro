@@ -2,19 +2,21 @@
 import Layout from '../../layouts/Layout.astro';
 import CodeBlock from '../../components/CodeBlock.astro';
 
-// Sample projects data - in a real implementation, this would come from a CMS or data file
-const projects = [
-  {
-    title: "E-commerce Dashboard",
-    description: "A fully responsive dashboard for e-commerce retailers featuring real-time analytics, inventory management, and customer insights.",
-    fullDescription: "This e-commerce dashboard provides retailers with a comprehensive view of their business performance. The dashboard includes modules for sales analytics, inventory management, customer insights, and order processing. Built with React, Redux, and Tailwind CSS, it offers a seamless user experience across devices.",
-    image: "/images/featured-project.jpg",
-    slug: "ecommerce-dashboard",
-    technologies: ["React", "Redux", "Tailwind CSS", "Chart.js", "Node.js", "Express"],
-    demoLink: "https://example.com/demo",
-    githubLink: "https://github.com/example/ecommerce-dashboard",
-    codeSnippet: {
-      code: `// Sample React component for Sales Overview
+// Define the projects data directly as an object with hardcoded elements
+export async function getStaticPaths() {
+  return [
+    {
+      params: { slug: "ecommerce-dashboard" },
+      props: {
+        title: "E-commerce Dashboard",
+        description: "A fully responsive dashboard for e-commerce retailers featuring real-time analytics, inventory management, and customer insights.",
+        fullDescription: "This e-commerce dashboard provides retailers with a comprehensive view of their business performance. The dashboard includes modules for sales analytics, inventory management, customer insights, and order processing. Built with React, Redux, and Tailwind CSS, it offers a seamless user experience across devices.",
+        image: "/images/featured-project.jpg",
+        technologies: ["React", "Redux", "Tailwind CSS", "Chart.js", "Node.js", "Express"],
+        demoLink: "https://example.com/demo",
+        githubLink: "https://github.com/example/ecommerce-dashboard",
+        codeSnippet: {
+          code: `// Sample React component for Sales Overview
 import React from 'react';
 import { Line } from 'react-chartjs-2';
 import { formatCurrency } from '../utils/formatters';
@@ -50,20 +52,22 @@ const SalesOverview = ({ data }) => {
 };
 
 export default SalesOverview;`,
-      lang: 'jsx'
-    }
-  },
-  {
-    title: "Recipe App",
-    description: "A mobile-first recipe application that allows users to search, save, and share their favorite recipes with meal planning features.",
-    fullDescription: "The Recipe App is designed for food enthusiasts who want to discover, save, and share recipes. Users can search for recipes by ingredients, dietary restrictions, or meal types. The app includes features for creating shopping lists, planning weekly meals, and sharing favorite recipes on social media.",
-    image: "/images/project-2.jpg",
-    slug: "recipe-app",
-    technologies: ["Vue.js", "Vuex", "Firebase", "Tailwind CSS", "Progressive Web App"],
-    demoLink: "https://example.com/demo",
-    githubLink: "https://github.com/example/recipe-app",
-    codeSnippet: {
-      code: `<!-- Vue Component for Recipe Card -->
+          lang: 'jsx'
+        }
+      }
+    },
+    {
+      params: { slug: "recipe-app" },
+      props: {
+        title: "Recipe App",
+        description: "A mobile-first recipe application that allows users to search, save, and share their favorite recipes with meal planning features.",
+        fullDescription: "The Recipe App is designed for food enthusiasts who want to discover, save, and share recipes. Users can search for recipes by ingredients, dietary restrictions, or meal types. The app includes features for creating shopping lists, planning weekly meals, and sharing favorite recipes on social media.",
+        image: "/images/project-2.jpg",
+        technologies: ["Vue.js", "Vuex", "Firebase", "Tailwind CSS", "Progressive Web App"],
+        demoLink: "https://example.com/demo",
+        githubLink: "https://github.com/example/recipe-app",
+        codeSnippet: {
+          code: `<!-- Vue Component for Recipe Card -->
 <template>
   <div class="recipe-card" @click="viewRecipe">
     <div class="image-container">
@@ -110,77 +114,77 @@ export default {
   }
 }
 </script>`,
-      lang: 'vue'
+          lang: 'vue'
+        }
+      }
+    },
+    {
+      params: { slug: "finance-tracker" },
+      props: {
+        title: "Personal Finance Tracker",
+        description: "A comprehensive financial tracking tool that helps users monitor expenses, create budgets, and visualize spending patterns.",
+        fullDescription: "This Personal Finance Tracker helps users gain control over their finances by tracking income, expenses, and savings goals. The application provides visual representations of spending patterns, budget utilization, and financial progress over time.",
+        image: "/images/project-3.jpg",
+        technologies: ["React", "D3.js", "Firebase", "Material UI", "Express"],
+        demoLink: "https://example.com/demo",
+        githubLink: "https://github.com/example/finance-tracker"
+      }
+    },
+    {
+      params: { slug: "weather-app" },
+      props: {
+        title: "Weather Forecast",
+        description: "A sleek weather application providing current conditions and forecasts with beautiful visualizations of meteorological data.",
+        fullDescription: "The Weather Forecast app delivers accurate and visually appealing weather information to users. It features current conditions, hourly forecasts, and 7-day outlooks with detailed meteorological data. The app uses geolocation to provide localized forecasts and allows users to save multiple locations.",
+        image: "/images/project-4.jpg",
+        technologies: ["JavaScript", "OpenWeather API", "CSS3", "HTML5", "Local Storage"],
+        demoLink: "https://example.com/demo",
+        githubLink: "https://github.com/example/weather-app"
+      }
+    },
+    {
+      params: { slug: "task-manager" },
+      props: {
+        title: "Task Management System",
+        description: "A collaborative project management tool for teams with task assignment, progress tracking, and deadline management.",
+        fullDescription: "This Task Management System enhances team productivity by organizing projects into manageable tasks. It includes features for assigning responsibilities, tracking progress, setting priorities, and managing deadlines. Teams can collaborate effectively with shared workspaces and real-time updates.",
+        image: "/images/project-5.jpg",
+        technologies: ["Angular", "TypeScript", "Node.js", "MongoDB", "Socket.io"],
+        demoLink: "https://example.com/demo",
+        githubLink: "https://github.com/example/task-manager"
+      }
+    },
+    {
+      params: { slug: "fitness-tracker" },
+      props: {
+        title: "Fitness Tracker",
+        description: "A health and fitness application for tracking workouts, setting goals, and monitoring progress with data visualization.",
+        fullDescription: "The Fitness Tracker application helps users achieve their health and fitness goals by tracking workouts, monitoring progress, and visualizing fitness data. Users can create custom workout routines, log exercises, and track key metrics like weight, body measurements, and personal records.",
+        image: "/images/project-6.jpg",
+        technologies: ["React Native", "Firebase", "Redux", "Victory Charts", "Expo"],
+        demoLink: "https://example.com/demo",
+        githubLink: "https://github.com/example/fitness-tracker"
+      }
     }
-  },
-  {
-    title: "Personal Finance Tracker",
-    description: "A comprehensive financial tracking tool that helps users monitor expenses, create budgets, and visualize spending patterns.",
-    fullDescription: "This Personal Finance Tracker helps users gain control over their finances by tracking income, expenses, and savings goals. The application provides visual representations of spending patterns, budget utilization, and financial progress over time.",
-    image: "/images/project-3.jpg",
-    slug: "finance-tracker",
-    technologies: ["React", "D3.js", "Firebase", "Material UI", "Express"],
-    demoLink: "https://example.com/demo",
-    githubLink: "https://github.com/example/finance-tracker"
-  },
-  {
-    title: "Weather Forecast",
-    description: "A sleek weather application providing current conditions and forecasts with beautiful visualizations of meteorological data.",
-    fullDescription: "The Weather Forecast app delivers accurate and visually appealing weather information to users. It features current conditions, hourly forecasts, and 7-day outlooks with detailed meteorological data. The app uses geolocation to provide localized forecasts and allows users to save multiple locations.",
-    image: "/images/project-4.jpg",
-    slug: "weather-app",
-    technologies: ["JavaScript", "OpenWeather API", "CSS3", "HTML5", "Local Storage"],
-    demoLink: "https://example.com/demo",
-    githubLink: "https://github.com/example/weather-app"
-  },
-  {
-    title: "Task Management System",
-    description: "A collaborative project management tool for teams with task assignment, progress tracking, and deadline management.",
-    fullDescription: "This Task Management System enhances team productivity by organizing projects into manageable tasks. It includes features for assigning responsibilities, tracking progress, setting priorities, and managing deadlines. Teams can collaborate effectively with shared workspaces and real-time updates.",
-    image: "/images/project-5.jpg",
-    slug: "task-manager",
-    technologies: ["Angular", "TypeScript", "Node.js", "MongoDB", "Socket.io"],
-    demoLink: "https://example.com/demo",
-    githubLink: "https://github.com/example/task-manager"
-  },
-  {
-    title: "Fitness Tracker",
-    description: "A health and fitness application for tracking workouts, setting goals, and monitoring progress with data visualization.",
-    fullDescription: "The Fitness Tracker application helps users achieve their health and fitness goals by tracking workouts, monitoring progress, and visualizing fitness data. Users can create custom workout routines, log exercises, and track key metrics like weight, body measurements, and personal records.",
-    image: "/images/project-6.jpg",
-    slug: "fitness-tracker",
-    technologies: ["React Native", "Firebase", "Redux", "Victory Charts", "Expo"],
-    demoLink: "https://example.com/demo",
-    githubLink: "https://github.com/example/fitness-tracker"
-  }
-];
-
-// Define getStaticPaths with explicit projects reference
-export function getStaticPaths() {
-  // In Astro, getStaticPaths must be defined at the module level
-  // and must not reference variables that might not be available during SSG
-  // projects is defined above in the frontmatter section
-  return projects.map(project => ({
-    params: { slug: project.slug },
-    props: { project },
-  }));
+  ];
 }
 
-const { project } = Astro.props;
+// Destructure the props from Astro
+const { title, description, fullDescription, image, technologies, demoLink, githubLink, codeSnippet } = Astro.props;
 ---
 
-<Layout title={`${project.title} | Portfolio`} description={project.description}>
+<Layout title={`${title} | Portfolio`} description={description}>
   <article class="py-12 md:py-16">
     <div class="container mx-auto px-4 md:px-6">
       <div class="max-w-4xl mx-auto">
         <div class="mb-12">
-          <h1 class="text-3xl md:text-4xl font-bold mb-4">{project.title}</h1>
-          <p class="text-xl text-gray-600 mb-8">{project.description}</p>
+          <h1 class="text-3xl md:text-4xl font-bold mb-4">{title}</h1>
+          <p class="text-xl text-gray-600 mb-8">{description}</p>
           
           <div class="rounded-xl overflow-hidden mb-8">
             <img 
-              src={project.image} 
-              alt={project.title}
+              src={image} 
+              alt={title}
               class="w-full h-auto"
             />
           </div>
@@ -189,14 +193,14 @@ const { project } = Astro.props;
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
           <div class="col-span-2">
             <h2 class="text-2xl font-semibold mb-4">Project Overview</h2>
-            <p class="text-gray-700 mb-6">{project.fullDescription}</p>
+            <p class="text-gray-700 mb-6">{fullDescription}</p>
             
-            {project.codeSnippet && (
+            {codeSnippet && (
               <div class="mt-8">
                 <h2 class="text-2xl font-semibold mb-4">Code Snippets</h2>
                 <CodeBlock 
-                  code={project.codeSnippet.code} 
-                  lang={project.codeSnippet.lang} 
+                  code={codeSnippet.code} 
+                  lang={codeSnippet.lang} 
                 />
               </div>
             )}
@@ -205,21 +209,21 @@ const { project } = Astro.props;
           <div class="bg-gray-50 p-6 rounded-lg h-fit">
             <h3 class="text-xl font-semibold mb-4">Technologies Used</h3>
             <ul class="flex flex-wrap gap-2 mb-8">
-              {project.technologies.map(tech => (
+              {technologies.map(tech => (
                 <li class="px-3 py-1 bg-gray-200 rounded-full text-sm">{tech}</li>
               ))}
             </ul>
             
             <div class="space-y-4">
-              {project.demoLink && (
-                <a href={project.demoLink} target="_blank" rel="noopener noreferrer" 
+              {demoLink && (
+                <a href={demoLink} target="_blank" rel="noopener noreferrer" 
                    class="block w-full px-4 py-2 bg-dark text-white rounded-md text-center hover:bg-gray-800 transition-colors">
                   View Live Demo
                 </a>
               )}
               
-              {project.githubLink && (
-                <a href={project.githubLink} target="_blank" rel="noopener noreferrer"
+              {githubLink && (
+                <a href={githubLink} target="_blank" rel="noopener noreferrer"
                    class="block w-full px-4 py-2 border border-dark text-dark rounded-md text-center hover:bg-gray-100 transition-colors">
                   View on GitHub
                 </a>
