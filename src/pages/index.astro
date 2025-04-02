@@ -666,15 +666,22 @@ const resume = {
       const text = 'Joshua Hiepler';
       let i = 0;
       
+      // Remove animation class initially to hide cursor while waiting
+      cursor.classList.remove('animate-blink');
+      cursor.style.opacity = '0';
+      
       // Start typing animation with a small delay
       setTimeout(() => {
+        // Show cursor at the beginning of typing
+        cursor.style.opacity = '1';
+        
         const typingInterval = setInterval(() => {
           if (i < text.length) {
             logoText.textContent += text.charAt(i);
             i++;
           } else {
             clearInterval(typingInterval);
-            // After typing is complete, position cursor at the end and keep it blinking
+            // After typing is complete, start the blinking animation
             cursor.classList.add('animate-blink');
           }
         }, 100); // adjust typing speed here (milliseconds)
