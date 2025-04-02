@@ -1,14 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-
-// Featured project for the homepage
-const featuredProject = {
-  title: "LLM-based Financial Intelligence",
-  description: "Research and implementation of financial intelligence applications using advanced RAG techniques and knowledge graph extraction from financial documents.",
-  image: "/images/featured-project.jpg",
-  slug: "financial-intelligence",
-};
 ---
 
 <Layout title="Joshua Hiepler | NLP Data Scientist">
@@ -21,30 +12,14 @@ const featuredProject = {
     </div>
   </section>
 
-  <section class="py-16 bg-gray-50">
-    <div class="container mx-auto px-4 md:px-6">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl font-bold mb-12 text-center">Featured Project</h2>
-        <div class="max-w-3xl mx-auto">
-          <ProjectCard
-            title={featuredProject.title}
-            description={featuredProject.description}
-            image={featuredProject.image}
-            slug={featuredProject.slug}
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-  
   <section class="py-16">
     <div class="container mx-auto px-4 md:px-6">
       <div class="max-w-3xl mx-auto text-center">
         <h2 class="text-3xl font-bold mb-6">Connect With Me</h2>
-        <p class="text-xl text-gray-600 mb-8">Interested in my research or experience in NLP and financial applications? View my projects or reach out directly.</p>
+        <p class="text-xl text-gray-600 mb-8">Interested in my research or experience in NLP and financial applications? Check out my resume or reach out directly.</p>
         <div class="flex flex-wrap justify-center gap-4">
-          <a href="/projects" class="px-6 py-3 bg-dark text-white rounded-md hover:bg-gray-800 transition-colors">
-            View Projects
+          <a href="/resume" class="px-6 py-3 bg-dark text-white rounded-md hover:bg-gray-800 transition-colors">
+            View Resume
           </a>
           <a href="/contact" class="px-6 py-3 border border-dark text-dark rounded-md hover:bg-gray-100 transition-colors">
             Contact Me
