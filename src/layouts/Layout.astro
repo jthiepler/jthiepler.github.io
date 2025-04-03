@@ -260,19 +260,7 @@ const { title, description = "Portfolio website showcasing my experience as an N
     }
   }
   
-  /* Add animation for skills */
-  @keyframes float {
-    0%, 100% {
-      transform: translate(-50%, -50%);
-    }
-    50% {
-      transform: translate(-50%, -55%);
-    }
-  }
-  
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
+  /* Animations */
   
   /* Accessibility - Respect prefers-reduced-motion */
   @media (prefers-reduced-motion: reduce) {
@@ -294,16 +282,18 @@ const { title, description = "Portfolio website showcasing my experience as an N
     }
   }
   
-  /* Simplified skill pill styles with no animations */
+  /* Skill pill styles */
   .skill-pill {
     position: relative;
     transition: all 0.3s ease;
   }
   
-  .skill-pill:hover {
-    transform: translateY(-2px) rotate(1deg);
+  .skill-pill:hover,
+  .skill-pill:focus {
+    transform: translateY(-2px);
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     z-index: 10;
+    outline: none;
   }
   
   /* Tooltip styles */
@@ -342,7 +332,9 @@ const { title, description = "Portfolio website showcasing my experience as an N
   }
   
   .skill-pill:hover::after,
-  .skill-pill:hover::before {
+  .skill-pill:hover::before,
+  .skill-pill:focus::after,
+  .skill-pill:focus::before {
     opacity: 1;
   }
 </style>
