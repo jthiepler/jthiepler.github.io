@@ -82,6 +82,15 @@ const resume = {
       achievements: [
         "Built ultrasound-based stroke detection model using LightGBM, reducing diagnosis time by 75%."
       ]
+    },
+    {
+      company: "NWCS - Networker Consulting Services",
+      position: "Junior Network Security Engineer",
+      period: "Jul. 2016 - Jun. 2019",
+      location: "Dreieich, Germany",
+      achievements: [
+        "Conducted penetration testing for financial institutions and delivered detailed technical reports."
+      ]
     }
   ],
   education: [
@@ -131,7 +140,9 @@ const resume = {
       technologies: "Python, Keras, Tensorflow, Librosa",
       link: "https://github.com/jthiepler/voice-classifier",
       description: [
-        "Implemented and trained neural network voice classifier from scratch, achieving 90% accuracy."
+        "Implemented and trained neural network voice classifier architecture from scratch using Keras and Tensorflow.",
+        "Built pipeline to extract acoustic features from voice data (pitch, mel-frequency cepstral coefficients, etc.).",
+        "Used model as the core component of my undergraduate thesis research on voice analysis."
       ]
     }
   ]
@@ -226,15 +237,15 @@ const resume = {
               </h3>
               
               <p class="text-lg mb-4 leading-relaxed transition-colors duration-300" style="color: var(--color-text);">
-                I'm an NLP Data Scientist at QuantCube Technology, merging my lifelong fascination with technology and my academic background in Economics and Psychology to model the world through human-generated data and advanced machine learning methods.
+                I currently work as an ML Engineer at Doctrine, France's first AI legal platform, developing applications that help lawyers efficiently analyze documents and conduct legal research. Previously, I designed sentiment-based financial forecasting models and advanced knowledge-extraction pipelines at QuantCube Technology. 
               </p>
               
               <p class="text-lg mb-4 leading-relaxed transition-colors duration-300" style="color: var(--color-text);">
-                Currently, I build financial forecasts based on alternative data sources such as news articles, social media, and other textual data, leveraging state-of-the-art sentiment classification models and Large Language Models (LLMs).
+                My academic journey began with a dual degree in Economics and Psychology at the University of Glasgow, followed by an MSc in Data Sciences & Business Analytics through the joint program between CentraleSupélec and ESSEC Business School in Paris, where I specialized in NLP and advanced deep learning techniques. This interdisciplinary background has proven surprisingly valuable—understanding human behavior turns out to be quite useful when teaching machines to interpret legal and financial texts. 
               </p>
               
               <p class="text-lg leading-relaxed transition-colors duration-300" style="color: var(--color-text);">
-                My global perspective has been shaped by living and studying in Japan, the UK, Hong Kong, and France over the past 6 years, connecting with people from diverse cultures and widening my understanding of human behavior across different languages and contexts.
+                Over the past eight years, I've lived and worked in Japan, the UK, Hong Kong, and France. These experiences have shaped my approach to both technology and collaboration, offering perspectives I wouldn't have gained otherwise as well as an invaluable network of friends and talented people across the world.
               </p>
             </div>
           </div>
@@ -269,41 +280,6 @@ const resume = {
           </button>
         </div>
         
-        <div class="mb-12 rounded-xl p-8 shadow-lg relative overflow-hidden transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl" style="background-color: var(--color-card-bg); border: 1px solid var(--color-card-border);">
-          <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 opacity-50 rounded-full blur-xl transition-colors duration-300" style="background-color: var(--color-subtle-bg);"></div>
-          
-          <div class="relative z-10">
-            <h3 class="text-2xl font-bold mb-2 transition-colors duration-300" style="color: var(--color-heading);">{resume.name}</h3>
-            <p class="text-xl mb-4 transition-colors duration-300" style="color: var(--color-secondary);">{resume.title}</p>
-            <div class="flex flex-wrap gap-4 justify-center md:justify-start transition-colors duration-300" style="color: var(--color-secondary);">
-              <span class="flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 transition-colors duration-300" style="color: var(--color-secondary);" viewBox="0 0 20 20" fill="currentColor">
-                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-                </svg>
-                <span>{resume.contact.email}</span>
-              </span>
-              <span class="flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 transition-colors duration-300" style="color: var(--color-secondary);" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
-                </svg>
-                <span>{resume.contact.location}</span>
-              </span>
-              <a href={`https://${resume.contact.linkedin}`} target="_blank" rel="noopener noreferrer" class="transition-colors duration-300 flex items-center" style="color: var(--color-text);">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 transition-colors duration-300" style="color: var(--color-secondary);" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                </svg>
-                <span>{resume.contact.linkedin}</span>
-              </a>
-              <a href={`https://${resume.contact.website}`} target="_blank" rel="noopener noreferrer" class="transition-colors duration-300 flex items-center" style="color: var(--color-text);">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 transition-colors duration-300" style="color: var(--color-secondary);" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M4.083 9h1.946c.089-1.546.383-2.97.837-4.118A6.004 6.004 0 004.083 9zM10 2a8 8 0 100 16 8 8 0 000-16zm0 2c-.076 0-.232.032-.465.262-.238.234-.497.623-.737 1.182-.389.907-.673 2.142-.766 3.556h3.936c-.093-1.414-.377-2.649-.766-3.556-.24-.56-.5-.948-.737-1.182C10.232 4.032 10.076 4 10 4zm3.971 5c-.089-1.546-.383-2.97-.837-4.118A6.004 6.004 0 0115.917 9h-1.946zm-2.003 2H8.032c.093 1.414.377 2.649.766 3.556.24.56.5.948.737 1.182.233.23.389.262.465.262.076 0 .232-.032.465-.262.238-.234.498-.623.737-1.182.389-.907.673-2.142.766-3.556zm1.166 4.118c.454-1.147.748-2.572.837-4.118h1.946a6.004 6.004 0 01-2.783 4.118zm-6.268 0C6.412 13.97 6.118 12.546 6.03 11H4.083a6.004 6.004 0 002.783 4.118z" clip-rule="evenodd" />
-                </svg>
-                <span>{resume.contact.website}</span>
-              </a>
-            </div>
-          </div>
-        </div>
         
         <div class="mb-12 reveal">
           <div class="flex items-center mb-6">
@@ -573,12 +549,11 @@ const resume = {
       const sunIconMobile = document.getElementById('sunIconMobile');
       const moonIconMobile = document.getElementById('moonIconMobile');
       
-      // Check for saved theme preference or use the system preference
+      // Check for saved theme preference or use light mode as default
       const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       
-      // Apply theme based on saved preference or system preference
-      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      // Apply theme based on saved preference or default to light
+      if (savedTheme === 'dark') {
         document.body.setAttribute('data-theme', 'dark');
         toggleDarkModeIcons(true);
       }
