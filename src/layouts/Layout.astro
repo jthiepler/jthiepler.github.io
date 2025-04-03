@@ -12,61 +12,119 @@ const { title, description = "Portfolio website showcasing my experience as an N
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" media="(prefers-color-scheme: dark)" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <title>{title}</title>
     <meta name="keywords" content="NLP Data Scientist, Natural Language Processing, Data Science, Financial NLP, PyTorch, Transformers, LLMs, RAG" />
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jthiepler.com/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/portrait.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://jthiepler.com/" />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content="/images/portrait.png" />
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Preload critical assets -->
+    <link rel="preload" href="/images/portrait.png" as="image" />
   </head>
-  <body class="min-h-screen flex flex-col">
-    <header class="py-3 bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
+  <body class="min-h-screen flex flex-col page-transition" data-theme="light">
+    <header class="py-3 border-b shadow-sm sticky top-0 z-50 transition-colors duration-300" style="background-color: var(--color-nav); border-color: var(--color-card-border);">
       <div class="container mx-auto px-4 md:px-6 lg:w-4/5 xl:w-4/5 2xl:w-4/5">
         <nav class="flex justify-between items-center">
-          <a href="/" class="text-xl font-bold text-black flex items-center">
+          <a href="/" class="text-xl font-bold flex items-center transition-colors duration-300" style="color: var(--color-heading);">
             <span id="logo-text" class="inline-block"></span>
-            <span id="cursor" class="inline-block w-2 h-6 bg-black ml-1"></span>
+            <span id="cursor" class="inline-block w-2 h-6 ml-1 transition-colors duration-300" style="background-color: var(--color-heading);"></span>
           </a>
-          <div class="hidden md:flex gap-6">
-            <a href="#home" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
+          <div class="hidden md:flex gap-6 items-center">
+            <a href="#home" class="py-2 px-3 transition-colors relative group" style="color: var(--color-secondary);">
               Home
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
+              <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style="background-color: var(--color-primary);"></span>
             </a>
-            <a href="#about" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
+            <a href="#about" class="py-2 px-3 transition-colors relative group" style="color: var(--color-secondary);">
               About
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
+              <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style="background-color: var(--color-primary);"></span>
             </a>
-            <a href="#resume" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
+            <a href="#resume" class="py-2 px-3 transition-colors relative group" style="color: var(--color-secondary);">
               Resume
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
+              <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style="background-color: var(--color-primary);"></span>
             </a>
-            <a href="#contact" class="py-2 px-3 text-gray-800 hover:text-black transition-colors relative group">
+            <a href="#contact" class="py-2 px-3 transition-colors relative group" style="color: var(--color-secondary);">
               Contact
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
+              <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style="background-color: var(--color-primary);"></span>
             </a>
+            <button 
+              id="darkModeToggle" 
+              class="ml-4 p-2 rounded-full transition-all duration-300 focus:outline-none hover:shadow hover:translate-y-[-1px]" 
+              style="background-color: var(--color-card-bg); border: 1px solid var(--color-card-border);"
+              aria-label="Toggle dark mode"
+              tabindex="0"
+              role="switch"
+              aria-checked="false"
+            >
+              <!-- Sun icon (for dark mode) -->
+              <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden transition-colors duration-300" style="color: var(--color-heading);" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+              <!-- Moon icon (for light mode) -->
+              <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-colors duration-300" style="color: var(--color-heading);" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+            </button>
           </div>
-          <button id="mobileMenuButton" class="md:hidden text-gray-800" aria-label="Menu">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          </button>
           
-          <div id="mobileMenu" class="fixed inset-0 bg-white z-50 hidden flex-col items-center justify-center">
-            <button id="closeMenuButton" class="absolute top-4 right-4 text-gray-800" aria-label="Close Menu">
+          <div class="md:hidden flex items-center gap-4">
+            <button 
+              id="darkModeToggleMobile" 
+              class="p-2 rounded-full transition-all duration-300 focus:outline-none hover:shadow hover:translate-y-[-1px]" 
+              style="background-color: var(--color-card-bg); border: 1px solid var(--color-card-border);"
+              aria-label="Toggle dark mode"
+              tabindex="0"
+              role="switch"
+              aria-checked="false"
+            >
+              <!-- Sun icon (for dark mode) -->
+              <svg id="sunIconMobile" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden transition-colors duration-300" style="color: var(--color-heading);" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+              <!-- Moon icon (for light mode) -->
+              <svg id="moonIconMobile" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-colors duration-300" style="color: var(--color-heading);" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+            </button>
+            
+            <button id="mobileMenuButton" class="text-current" aria-label="Menu">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          
+          <div id="mobileMenu" class="fixed inset-0 z-50 hidden flex-col items-center justify-center transition-colors duration-300" style="background-color: var(--color-nav);">
+            <button id="closeMenuButton" class="absolute top-4 right-4 transition-colors duration-300" style="color: var(--color-text);" aria-label="Close Menu">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
               </svg>
             </button>
             <div class="flex flex-col gap-8 text-center">
-              <a href="#home" class="text-xl font-medium text-gray-900 hover:text-black">Home</a>
-              <a href="#about" class="text-xl font-medium text-gray-900 hover:text-black">About</a>
-              <a href="#resume" class="text-xl font-medium text-gray-900 hover:text-black">Resume</a>
-              <a href="#contact" class="text-xl font-medium text-gray-900 hover:text-black">Contact</a>
+              <a href="#home" class="text-xl font-medium transition-colors duration-300" style="color: var(--color-text);">Home</a>
+              <a href="#about" class="text-xl font-medium transition-colors duration-300" style="color: var(--color-text);">About</a>
+              <a href="#resume" class="text-xl font-medium transition-colors duration-300" style="color: var(--color-text);">Resume</a>
+              <a href="#contact" class="text-xl font-medium transition-colors duration-300" style="color: var(--color-text);">Contact</a>
             </div>
           </div>
         </nav>
@@ -77,21 +135,8 @@ const { title, description = "Portfolio website showcasing my experience as an N
       <slot />
     </main>
     
-    <footer class="py-8 bg-gray-100 border-t border-gray-200 mt-auto">
-      <div class="container mx-auto px-4 md:px-6 lg:w-4/5 xl:w-4/5 2xl:w-4/5 text-center text-gray-600">
-        <div class="flex justify-center gap-6 mb-4">
-          <a href="https://linkedin.com/in/jthiepler" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-black transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-            </svg>
-          </a>
-          <a href="mailto:jt@hiepler.name" class="text-gray-600 hover:text-black transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-          </a>
-        </div>
+    <footer class="py-8 mt-auto transition-colors duration-300" style="background-color: var(--color-card-bg); border-top: 1px solid var(--color-card-border);">
+      <div class="container mx-auto px-4 md:px-6 lg:w-4/5 xl:w-4/5 2xl:w-4/5 text-center transition-colors duration-300" style="color: var(--color-secondary);">
         <p>&copy; {new Date().getFullYear()} Joshua Hiepler. Built with Astro.</p>
       </div>
     </footer>
@@ -103,6 +148,7 @@ const { title, description = "Portfolio website showcasing my experience as an N
     --color-text: #111827;
     --color-bg: #ffffff;
     --color-primary: #000000;
+    --color-primary-rgb: 0, 0, 0;
     --color-secondary: #4b5563;
     --color-accent: #6b7280;
     --color-card-bg: #f9fafb;
@@ -111,6 +157,33 @@ const { title, description = "Portfolio website showcasing my experience as an N
     --color-heading: #000000;
     --color-button: #000000;
     --color-button-hover: #1f2937;
+    --color-subtle-bg: rgba(0, 0, 0, 0.03);
+    --color-selection-bg: rgba(0, 0, 0, 0.1);
+    --color-selection-text: #000000;
+    --color-scrollbar-track: #f1f1f1;
+    --color-scrollbar-thumb: #888;
+    --color-scrollbar-thumb-hover: #555;
+  }
+  
+  [data-theme="dark"] {
+    --color-text: #ffffff;
+    --color-bg: #000000;
+    --color-primary: #ffffff;
+    --color-primary-rgb: 255, 255, 255;
+    --color-secondary: #cccccc;
+    --color-accent: #f0f0f0;
+    --color-card-bg: #121212;
+    --color-card-border: #2a2a2a;
+    --color-nav: #000000;
+    --color-heading: #ffffff;
+    --color-button: #ffffff;
+    --color-button-hover: #f0f0f0;
+    --color-subtle-bg: rgba(255, 255, 255, 0.03);
+    --color-selection-bg: rgba(255, 255, 255, 0.2);
+    --color-selection-text: #ffffff;
+    --color-scrollbar-track: #121212;
+    --color-scrollbar-thumb: #444444;
+    --color-scrollbar-thumb-hover: #666666;
   }
   
   html {
@@ -125,9 +198,10 @@ const { title, description = "Portfolio website showcasing my experience as an N
     background: var(--color-bg);
     min-height: 100vh;
     background-image: 
-      radial-gradient(circle at 25px 25px, rgba(0, 0, 0, 0.03) 2%, transparent 0%),
-      radial-gradient(circle at 75px 75px, rgba(0, 0, 0, 0.02) 2%, transparent 0%);
+      radial-gradient(circle at 25px 25px, var(--color-subtle-bg) 2%, transparent 0%),
+      radial-gradient(circle at 75px 75px, var(--color-subtle-bg) 2%, transparent 0%);
     background-size: 100px 100px;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   img {
@@ -142,21 +216,133 @@ const { title, description = "Portfolio website showcasing my experience as an N
   }
   
   ::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: var(--color-scrollbar-track);
   }
   
   ::-webkit-scrollbar-thumb {
-    background: #888;
+    background: var(--color-scrollbar-thumb);
     border-radius: 5px;
   }
   
   ::-webkit-scrollbar-thumb:hover {
-    background: #555;
+    background: var(--color-scrollbar-thumb-hover);
   }
   
   /* Text selection color */
   ::selection {
-    background: rgba(0, 0, 0, 0.1);
-    color: #000000;
+    background: var(--color-selection-bg);
+    color: var(--color-selection-text);
+  }
+  
+  /* Scroll reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Page transition animation */
+  .page-transition {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  
+  /* Add animation for skills */
+  @keyframes float {
+    0%, 100% {
+      transform: translate(-50%, -50%);
+    }
+    50% {
+      transform: translate(-50%, -55%);
+    }
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  /* Accessibility - Respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .skill-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Simplified skill pill styles with no animations */
+  .skill-pill {
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  
+  .skill-pill:hover {
+    transform: translateY(-2px) rotate(1deg);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+  }
+  
+  /* Tooltip styles */
+  .skill-pill::after {
+    content: attr(data-description);
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--color-heading);
+    color: var(--color-bg);
+    font-size: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.25rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease-in-out;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+    z-index: 20;
+  }
+  
+  .skill-pill::before {
+    content: '';
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--color-heading) transparent transparent transparent;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease-in-out;
+    z-index: 20;
+  }
+  
+  .skill-pill:hover::after,
+  .skill-pill:hover::before {
+    opacity: 1;
   }
 </style>

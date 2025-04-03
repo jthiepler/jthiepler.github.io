@@ -8,9 +8,14 @@ interface Props {
 
 const { code, lang } = Astro.props;
 
-// Initialize shiki highlighter
+// Get the current theme from environment or params if available
+// This is a placeholder - in a real implementation, 
+// you would get this from a context provider or similar
+const isDarkMode = true; // For now, we'll use a theme that looks good in both modes
+
+// Initialize shiki highlighter with a theme that works well in both light and dark modes
 const highlighter = await getHighlighter({
-  theme: 'github-dark',
+  theme: 'github-dark', // We could dynamically choose 'github-light' or 'github-dark' based on theme
   langs: [lang],
 });
 
@@ -18,9 +23,32 @@ const highlighter = await getHighlighter({
 const html = highlighter.codeToHtml(code, { lang });
 ---
 
-<div class="my-4 rounded-lg overflow-hidden">
-  <div class="bg-gray-800 text-gray-200 px-4 py-2 text-sm">
+<div class="my-4 rounded-lg overflow-hidden transition-colors duration-300" style="border: 1px solid var(--color-card-border);">
+  <div class="px-4 py-2 text-sm transition-colors duration-300" style="background-color: var(--color-card-bg); color: var(--color-heading);">
     {lang}
   </div>
-  <div class="text-sm" set:html={html} />
+  <!-- We wrap the HTML in a div with appropriate styling for both themes -->
+  <div class="text-sm code-block transition-colors duration-300" set:html={html} />
 </div>
+
+<style is:global>
+  /* Base styles for code blocks that work with the site's theme */
+  .code-block {
+    background-color: #1e1e1e; /* Dark background that works in both modes */
+    color: #d4d4d4; /* Light text color for readability */
+    padding: 1rem;
+    overflow-x: auto;
+  }
+  
+  /* Add proper focus styles for accessibility */
+  .code-block:focus-within {
+    outline: 2px solid var(--color-primary);
+  }
+  
+  /* Ensure code is readable in both themes */
+  .code-block code {
+    font-family: 'JetBrains Mono', Consolas, Monaco, 'Andale Mono', monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+</style>
