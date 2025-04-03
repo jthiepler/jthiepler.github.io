@@ -149,6 +149,7 @@ const { title, description = "ML Engineer @ Doctrine" } = Astro.props;
     --color-text: #111827;
     --color-bg: #ffffff;
     --color-primary: #000000;
+    --color-social-icon: #000000;
     --color-primary-rgb: 0, 0, 0;
     --color-secondary: #4b5563;
     --color-accent: #6b7280;
@@ -212,6 +213,7 @@ const { title, description = "ML Engineer @ Doctrine" } = Astro.props;
     --color-text: #ffffff;
     --color-bg: #000000;
     --color-primary: #ffffff;
+    --color-social-icon: #ffffff;
     --color-primary-rgb: 255, 255, 255;
     --color-secondary: #cccccc;
     --color-accent: #f0f0f0;
@@ -358,6 +360,16 @@ const { title, description = "ML Engineer @ Doctrine" } = Astro.props;
     }
   }
   
+  /* Button hover styles */
+  .button-hover {
+    transition: all 0.2s ease;
+    will-change: transform;
+  }
+  .button-hover:hover {
+    transform: scale(1.05);
+    filter: invert(1);
+  }
+
   /* Skill pill styles */
   .skill-pill {
     position: relative;
