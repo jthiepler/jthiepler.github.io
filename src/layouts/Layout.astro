@@ -23,21 +23,21 @@ const { title, description = "ML Engineer @ Doctrine" } = Astro.props;
     <meta property="og:url" content="https://jthiepler.com/" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/images/portrait.png" />
+    <meta property="og:image" content="/images/portrait.webp" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://jthiepler.com/" />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content="/images/portrait.png" />
+    <meta property="twitter:image" content="/images/portrait.webp" />
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Preload critical assets -->
-    <link rel="preload" href="/images/portrait.png" as="image" />
+    <link rel="preload" href="/images/portrait.webp" as="image" />
   </head>
   <body class="min-h-screen flex flex-col page-transition" data-theme="light">
     <header class="py-3 border-b shadow-sm sticky top-0 z-50 transition-colors duration-300" style="background-color: var(--color-nav); border-color: var(--color-card-border);">
