@@ -2,29 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import PortraitCard from '../components/PortraitCard.astro';
 
-// Helper functions for skill descriptions
-function getSkillDescription(skill) {
-  const descriptions = {
-    "PyTorch": "Deep Learning Framework for Neural Networks",
-    "Transformers": "HuggingFace Library for NLP Models",
-    "vLLM": "High-throughput LLM Inference Engine",
-    "RAG (LangChain, Weaviate)": "Retrieval Augmented Generation",
-    "spaCy": "Industrial-Strength NLP Library",
-    "scikit-learn": "Machine Learning Library",
-    "Python": "Primary Programming Language",
-    "R": "Statistical Programming Language",
-    "SQL": "Database Query Language",
-    "pandas": "Data Analysis Library",
-    "AWS (EC2/S3/Athena)": "Cloud Computing Platform",
-    "Docker": "Containerization Platform",
-    "MLflow": "ML Experiment Tracking",
-    "Streamlit": "Data App Framework",
-    "Bash/Shell": "Command Line Interface"
-  };
-  
-  return descriptions[skill] || skill;
-}
-
 function getLanguageLevel(language) {
   if (language.includes("Native")) return "Mother Tongue";
   if (language.includes("C2")) return "Proficient - CEFR C2";
@@ -459,11 +436,6 @@ const resume = {
                           <span 
                             class="skill-pill px-3 py-1.5 transition-all duration-300 rounded-full text-sm font-medium border shadow-sm inline-block mb-1" 
                             style="background-color: var(--color-card-bg); color: var(--color-text); border-color: var(--color-card-border);"
-                            data-skill={skill}
-                            data-description={getSkillDescription(skill)}
-                            role="tooltip"
-                            aria-label={`${skill}: ${getSkillDescription(skill)}`}
-                            tabindex="0"
                           >
                             {skill}
                           </span>
@@ -486,11 +458,6 @@ const resume = {
                         <span 
                           class="skill-pill px-3 py-1.5 transition-all duration-300 rounded-full text-sm font-medium border shadow-sm inline-block mb-1" 
                           style="background-color: var(--color-card-bg); color: var(--color-text); border-color: var(--color-card-border);"
-                          data-skill={language}
-                          data-description={getLanguageLevel(language)}
-                          role="tooltip"
-                          aria-label={`${language}: ${getLanguageLevel(language)}`}
-                          tabindex="0"
                         >
                           {language}
                         </span>

@@ -385,45 +385,4 @@ const { title, description = "ML Engineer @ Doctrine" } = Astro.props;
     outline: none;
   }
   
-  /* Tooltip styles */
-  .skill-pill::after {
-    content: attr(data-description);
-    position: absolute;
-    bottom: 120%;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: var(--color-heading);
-    color: var(--color-bg);
-    font-size: 0.75rem;
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.25rem;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease-in-out;
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
-    z-index: 20;
-  }
-  
-  .skill-pill::before {
-    content: '';
-    position: absolute;
-    bottom: 110%;
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 5px;
-    border-style: solid;
-    border-color: var(--color-heading) transparent transparent transparent;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease-in-out;
-    z-index: 20;
-  }
-  
-  .skill-pill:hover::after,
-  .skill-pill:hover::before,
-  .skill-pill:focus::after,
-  .skill-pill:focus::before {
-    opacity: 1;
-  }
 </style>
