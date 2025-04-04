@@ -367,7 +367,8 @@ const { title, description = "ML Engineer @ Doctrine" } = Astro.props;
   }
   .button-hover:hover {
     transform: scale(1.05);
-    filter: invert(1);
+    /* Removed filter: invert(1) as it causes color mismatches in containers */
+    /* Now using Tailwind classes for specific hover states instead */
   }
 
   /* Skill pill styles */
