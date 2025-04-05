@@ -4,8 +4,9 @@
 
 [[redirects]]
   from = "/*"
-  to = "/maintenance"
+  to = "/maintenance/"
   status = 200
+  force = true
 
 # Headers for security and caching
 [[headers]]
