@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const maintenanceMessage = {
+  title: "Site Under Redesign",
+  description: "We're currently redesigning our website to bring you an improved experience. The new site will be available in July 2025.",
+  contact: "For urgent inquiries, please contact us at contact@jthiepler.com"
+};
+---
+
+<Layout title="Maintenance Mode">
+  <!-- Hero Section -->
+  <section class="py-16 md:py-24 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-50 z-0 transition-colors duration-300" style="background-image: linear-gradient(to bottom, var(--color-card-bg), transparent);"></div>
+    <div class="absolute top-0 left-0 right-0 h-[500px] overflow-hidden z-0">
+      <div class="absolute inset-0 bg-[url('/images/grid.svg')] bg-repeat opacity-10"></div>
+    </div>
+    
+    <div class="container mx-auto px-4 md:px-6 lg:w-4/5 xl:w-4/5 2xl:w-4/5 relative z-10">
+      <div class="w-full mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight transition-colors duration-300" style="color: var(--color-heading);">
+          {maintenanceMessage.title}
+        </h1>
+        <p class="text-xl md:text-2xl mb-8 leading-relaxed max-w-3xl mx-auto transition-colors duration-300" style="color: var(--color-text);">
+          {maintenanceMessage.description}
+        </p>
+        <p class="text-lg transition-colors duration-300" style="color: var(--color-secondary);">
+          {maintenanceMessage.contact}
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
