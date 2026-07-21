@@ -4,386 +4,153 @@ interface Props {
   description?: string;
 }
 
-const { title, description = "ML Engineer @ Doctrine" } = Astro.props;
+const {
+  title,
+  description = 'ML engineer working on legal AI in Paris.',
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" media="(prefers-color-scheme: light)" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" media="(prefers-color-scheme: dark)" />
-    <meta name="generator" content={Astro.generator} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <title>{title}</title>
-    <meta name="keywords" content="NLP Data Scientist, Natural Language Processing, Data Science, Financial NLP, PyTorch, Transformers, LLMs, RAG" />
-    <!-- Open Graph / Facebook -->
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href="https://jthiepler.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jthiepler.com/" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/images/portrait.webp" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://jthiepler.com/" />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content="/images/portrait.webp" />
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Preload critical assets -->
-    <link rel="preload" href="/images/portrait.webp" as="image" />
+    <title>{title}</title>
   </head>
-  <body class="min-h-screen flex flex-col page-transition" data-theme="light">
-    <header class="py-3 border-b shadow-sm sticky top-0 z-50 transition-colors duration-300" style="background-color: var(--color-nav); border-color: var(--color-card-border);">
-      <div class="container mx-auto px-4 md:px-6 lg:w-4/5 xl:w-4/5 2xl:w-4/5">
-        <nav class="flex justify-between items-center">
-          <a href="/" class="text-xl font-bold flex items-center transition-colors duration-300" style="color: var(--color-heading);">
-            <span id="logo-text" class="inline-block"></span>
-            <span id="cursor" class="inline-block w-2 h-6 ml-1 transition-colors duration-300" style="background-color: var(--color-heading);"></span>
-          </a>
-          <div class="hidden md:flex gap-6 items-center">
-            <a href="#home" class="py-2 px-3 transition-colors relative group" style="color: var(--color-secondary);">
-              Home
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style="background-color: var(--color-primary);"></span>
-            </a>
-            <a href="#about" class="py-2 px-3 transition-colors relative group" style="color: var(--color-secondary);">
-              About
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style="background-color: var(--color-primary);"></span>
-            </a>
-            <a href="#resume" class="py-2 px-3 transition-colors relative group" style="color: var(--color-secondary);">
-              Resume
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style="background-color: var(--color-primary);"></span>
-            </a>
-            <a href="#contact" class="py-2 px-3 transition-colors relative group" style="color: var(--color-secondary);">
-              Contact
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style="background-color: var(--color-primary);"></span>
-            </a>
-            <button 
-              id="darkModeToggle" 
-              class="ml-4 p-2 rounded-full transition-all duration-300 focus:outline-none hover:shadow hover:translate-y-[-1px]" 
-              style="background-color: var(--color-card-bg); border: 1px solid var(--color-card-border);"
-              aria-label="Toggle dark mode"
-              tabindex="0"
-              role="switch"
-              aria-checked="false"
-            >
-              <!-- Sun icon (for dark mode) -->
-              <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden transition-colors duration-300" style="color: var(--color-heading);" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-              </svg>
-              <!-- Moon icon (for light mode) -->
-              <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-colors duration-300" style="color: var(--color-heading);" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-              </svg>
-            </button>
-          </div>
-          
-          <div class="md:hidden flex items-center gap-4">
-            <button 
-              id="darkModeToggleMobile" 
-              class="p-2 rounded-full transition-all duration-300 focus:outline-none hover:shadow hover:translate-y-[-1px]" 
-              style="background-color: var(--color-card-bg); border: 1px solid var(--color-card-border);"
-              aria-label="Toggle dark mode"
-              tabindex="0"
-              role="switch"
-              aria-checked="false"
-            >
-              <!-- Sun icon (for dark mode) -->
-              <svg id="sunIconMobile" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden transition-colors duration-300" style="color: var(--color-heading);" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-              </svg>
-              <!-- Moon icon (for light mode) -->
-              <svg id="moonIconMobile" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-colors duration-300" style="color: var(--color-heading);" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-              </svg>
-            </button>
-            
-            <button id="mobileMenuButton" class="text-current" aria-label="Menu">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-              </svg>
-            </button>
-          </div>
-          
-          <div id="mobileMenu" class="fixed inset-0 z-50 hidden flex-col items-center justify-center transition-colors duration-300" style="background-color: var(--color-nav);">
-            <button id="closeMenuButton" class="absolute top-4 right-4 transition-colors duration-300" style="color: var(--color-text);" aria-label="Close Menu">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            </button>
-            <div class="flex flex-col gap-8 text-center">
-              <a href="#home" class="text-xl font-medium transition-colors duration-300" style="color: var(--color-text);">Home</a>
-              <a href="#about" class="text-xl font-medium transition-colors duration-300" style="color: var(--color-text);">About</a>
-              <a href="#resume" class="text-xl font-medium transition-colors duration-300" style="color: var(--color-text);">Resume</a>
-              <a href="#contact" class="text-xl font-medium transition-colors duration-300" style="color: var(--color-text);">Contact</a>
-            </div>
-          </div>
-        </nav>
-      </div>
-    </header>
-    
-    <main class="flex-grow">
-      <slot />
-    </main>
-    
-    <footer class="py-8 mt-auto transition-colors duration-300" style="background-color: var(--color-card-bg); border-top: 1px solid var(--color-card-border);">
-      <div class="container mx-auto px-4 md:px-6 lg:w-4/5 xl:w-4/5 2xl:w-4/5 text-center transition-colors duration-300" style="color: var(--color-secondary);">
-        <p class="text-sm">&copy; {new Date().getFullYear()} Joshua Travis Hiepler. Built with Astro, 40$ worth of promotional Claude credits and liberal use of a Bialetti Moka Express.</p>
-      </div>
-    </footer>
+  <body>
+    <slot />
   </body>
 </html>
 
 <style is:global>
   :root {
-    /* Color System */
-    --color-text: #111827;
-    --color-bg: #ffffff;
-    --color-primary: #000000;
-    --color-social-icon: #000000;
-    --color-primary-rgb: 0, 0, 0;
-    --color-secondary: #4b5563;
-    --color-accent: #6b7280;
-    --color-success: #10b981;
-    --color-warning: #f59e0b;
-    --color-error: #ef4444;
-    --color-info: #3b82f6;
-    
-    /* UI Components */
-    --color-card-bg: #f9fafb;
-    --color-card-border: #e5e7eb;
-    --color-nav: #ffffff;
-    --color-heading: #000000;
-    --color-button: #000000;
-    --color-button-hover: #1f2937;
-    --color-subtle-bg: rgba(0, 0, 0, 0.03);
-    --color-selection-bg: rgba(0, 0, 0, 0.1);
-    --color-selection-text: #000000;
-    --color-scrollbar-track: #f1f1f1;
-    --color-scrollbar-thumb: #888;
-    --color-scrollbar-thumb-hover: #555;
-    
-    /* Typography */
-    --font-sans: 'Inter', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-    --font-weight-normal: 400;
-    --font-weight-medium: 500;
-    --font-weight-semibold: 600;
-    --font-weight-bold: 700;
-    
-    /* Spacing System */
-    --space-1: 0.25rem;
-    --space-2: 0.5rem;
-    --space-3: 0.75rem;
-    --space-4: 1rem;
-    --space-6: 1.5rem;
-    --space-8: 2rem;
-    --space-12: 3rem;
-    --space-16: 4rem;
-    --space-24: 6rem;
-    
-    /* Borders & Shadows */
-    --border-radius-sm: 0.25rem;
-    --border-radius-md: 0.375rem;
-    --border-radius-lg: 0.5rem;
-    --border-radius-xl: 1rem;
-    --border-radius-full: 9999px;
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-    
-    /* Transitions */
-    --transition-fast: 150ms;
-    --transition-normal: 300ms;
-    --transition-slow: 500ms;
-    --easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+    color-scheme: light dark;
+    --background: #f4f2ed;
+    --text: #1b1b19;
+    --muted: #6e6b64;
+    --rule: #d8d4cb;
+    --link-underline: #aaa59b;
   }
-  
-  [data-theme="dark"] {
-    /* Color System */
-    --color-text: #ffffff;
-    --color-bg: #000000;
-    --color-primary: #ffffff;
-    --color-social-icon: #ffffff;
-    --color-primary-rgb: 255, 255, 255;
-    --color-secondary: #cccccc;
-    --color-accent: #f0f0f0;
-    --color-success: #34d399;
-    --color-warning: #fbbf24;
-    --color-error: #f87171;
-    --color-info: #60a5fa;
-    
-    /* UI Components */
-    --color-card-bg: #121212;
-    --color-card-border: #2a2a2a;
-    --color-nav: #000000;
-    --color-heading: #ffffff;
-    --color-button: #ffffff;
-    --color-button-hover: #f0f0f0;
-    --color-subtle-bg: rgba(255, 255, 255, 0.03);
-    --color-selection-bg: rgba(255, 255, 255, 0.2);
-    --color-selection-text: #ffffff;
-    --color-scrollbar-track: #121212;
-    --color-scrollbar-thumb: #444444;
-    --color-scrollbar-thumb-hover: #666666;
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #181817;
+      --text: #e8e6e1;
+      --muted: #9f9c95;
+      --rule: #373532;
+      --link-underline: #625f59;
+    }
   }
-  
+
+  * {
+    box-sizing: border-box;
+  }
+
   html {
-    font-family: 'Inter', system-ui, sans-serif;
-    scroll-behavior: smooth;
+    background: var(--background);
+    color: var(--text);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
   }
-  
+
   body {
     margin: 0;
-    padding: 0;
-    color: var(--color-text);
-    background: var(--color-bg);
-    min-height: 100vh;
-    background-image: 
-      radial-gradient(circle at 25px 25px, var(--color-subtle-bg) 2%, transparent 0%),
-      radial-gradient(circle at 75px 75px, var(--color-subtle-bg) 2%, transparent 0%);
-    background-size: 100px 100px;
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  img {
-    max-width: 100%;
-    height: auto;
-    display: block;
+  a {
+    color: inherit;
+    text-decoration-color: var(--link-underline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
-  
-  /* Modern scrollbar - Cross-browser compatible */
-  /* Webkit (Chrome, Safari, Edge) */
-  ::-webkit-scrollbar {
-    width: 10px;
+
+  a:hover {
+    text-decoration-color: currentColor;
   }
-  
-  ::-webkit-scrollbar-track {
-    background: var(--color-scrollbar-track);
+
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 1px;
   }
-  
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-scrollbar-thumb);
-    border-radius: 5px;
+
+  .home {
+    width: min(100% - 3rem, 46rem);
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: clamp(4.5rem, 13vh, 9rem) 0 2rem;
+    display: flex;
+    flex-direction: column;
   }
-  
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-scrollbar-thumb-hover);
+
+  .intro {
+    flex: 1;
   }
-  
-  /* Firefox */
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+
+  h1 {
+    max-width: 11ch;
+    margin: 0 0 clamp(3rem, 8vh, 5.5rem);
+    font-size: clamp(2.75rem, 8vw, 5.4rem);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.055em;
   }
-  
-  /* When Firefox supports ::-moz-scrollbar in the future */
-  @supports selector(::-moz-scrollbar) {
-    ::-moz-scrollbar {
-      width: 10px;
-    }
-    
-    ::-moz-scrollbar-track {
-      background: var(--color-scrollbar-track);
-    }
-    
-    ::-moz-scrollbar-thumb {
-      background: var(--color-scrollbar-thumb);
-      border-radius: 5px;
-    }
-    
-    ::-moz-scrollbar-thumb:hover {
-      background: var(--color-scrollbar-thumb-hover);
-    }
+
+  .copy {
+    max-width: 37rem;
+    font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+    line-height: 1.55;
+    letter-spacing: -0.015em;
   }
-  
-  /* Text selection color */
+
+  .copy p {
+    margin: 0 0 1.25rem;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-top: 2.75rem;
+    font-size: 1rem;
+  }
+
+  footer {
+    display: flex;
+    gap: 0.55rem;
+    padding-top: 3rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
   ::selection {
-    background: var(--color-selection-bg);
-    color: var(--color-selection-text);
-  }
-  
-  /* Scroll reveal animation */
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-  }
-  
-  .reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  
-  /* Page transition animation */
-  .page-transition {
-    animation: fadeIn 0.5s ease-in-out;
-  }
-  
-  @keyframes fadeIn {
-    0% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
-  
-  /* Animations */
-  
-  /* Accessibility - Respect prefers-reduced-motion */
-  @media (prefers-reduced-motion: reduce) {
-    * {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-    
-    .reveal {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    
-    .skill-pill {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  /* Button hover styles */
-  .button-hover {
-    transition: all 0.2s ease;
-    will-change: transform;
-  }
-  .button-hover:hover {
-    transform: scale(1.05);
-    /* Removed filter: invert(1) as it causes color mismatches in containers */
-    /* Now using Tailwind classes for specific hover states instead */
+    background: var(--text);
+    color: var(--background);
   }
 
-  /* Skill pill styles */
-  .skill-pill {
-    position: relative;
-    transition: all 0.3s ease;
+  @media (max-width: 34rem) {
+    .home {
+      width: min(100% - 2.25rem, 46rem);
+      padding-top: 3.5rem;
+    }
+
+    h1 {
+      margin-bottom: 2.75rem;
+    }
   }
-  
-  .skill-pill:hover,
-  .skill-pill:focus {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    z-index: 10;
-    outline: none;
-  }
-  
 </style>
