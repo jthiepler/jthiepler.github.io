@@ -64,6 +64,44 @@ const chapters = [
   },
 ];
 
+const places = [
+  {
+    code: 'DE',
+    label: 'Germany',
+    position: 7,
+    lift: 0,
+    note: 'Germany — where it started.',
+  },
+  {
+    code: 'JP',
+    label: 'Japan',
+    position: 27,
+    lift: 14,
+    note: 'Japan — the first significant detour. It would not be the last.',
+  },
+  {
+    code: 'UK',
+    label: 'United Kingdom',
+    position: 47,
+    lift: 0,
+    note: 'United Kingdom — psychology, economics, and several years of asking why people do things.',
+  },
+  {
+    code: 'HK',
+    label: 'Hong Kong',
+    position: 68,
+    lift: 14,
+    note: 'Hong Kong — an exchange, more psychology, and a much wider view of the map.',
+  },
+  {
+    code: 'FR',
+    label: 'France',
+    position: 92,
+    lift: 0,
+    note: 'France — data science, financial AI, legal AI, and apparently home.',
+  },
+];
+
 const walkerFrames = [
   [
     '001100',
@@ -99,8 +137,7 @@ const walkerFrames = [
     </header>
 
     <section class="intro" aria-labelledby="name">
-      <p class="eyebrow">Hello, I’m</p>
-      <h1 id="name">Joshua Travis<br />Hiepler.</h1>
+      <h1 id="name">Hello, I’m Josh.</h1>
 
       <div class="bio">
         <p>
@@ -125,6 +162,21 @@ const walkerFrames = [
 
       <div class="pixel-scene">
         <div class="route" aria-hidden="true"></div>
+
+        <div class="waypoints" aria-label="Places along the route">
+          {places.map((place) => (
+            <button
+              class="waypoint"
+              type="button"
+              style={`--position:${place.position}%;--lift:${place.lift}px`}
+              data-note={place.note}
+              aria-label={`${place.label}: reveal a note`}
+            >
+              <span class="place-sign" aria-hidden="true">{place.code}</span>
+              <span class="place-post" aria-hidden="true"></span>
+            </button>
+          ))}
+        </div>
 
         <div class="walker" aria-hidden="true">
           {walkerFrames.map((frame, frameIndex) => (
@@ -164,7 +216,7 @@ const walkerFrames = [
       </div>
 
       <p class="field-note" id="field-note" aria-live="polite">
-        Inspect a plot point. There are no transferable skills badges here.
+        Inspect a plot point or place. There are no transferable skills badges here.
       </p>
     </section>
 
@@ -176,20 +228,48 @@ const walkerFrames = [
 
   <script>
     const chapters = document.querySelectorAll<HTMLButtonElement>('.chapter');
+    const waypoints = document.querySelectorAll<HTMLButtonElement>('.waypoint');
     const fieldNote = document.querySelector<HTMLElement>('#field-note');
-    const inspected = new Set<number>();
+    const inspectedChapters = new Set<number>();
+    const inspectedPlaces = new Set<number>();
+
+    const reveal = (fallback: string) => {
+      if (!fieldNote) return;
+
+      if (
+        inspectedChapters.size === chapters.length &&
+        inspectedPlaces.size === waypoints.length
+      ) {
+        fieldNote.textContent = 'FULL MAP: efficient route? No. Useful route? Very.';
+        return;
+      }
+
+      fieldNote.textContent = fallback;
+    };
 
     chapters.forEach((chapter, index) => {
       chapter.addEventListener('click', () => {
         chapters.forEach((item) => item.removeAttribute('data-active'));
         chapter.setAttribute('data-active', '');
-        inspected.add(index);
-
-        if (fieldNote) {
-          fieldNote.textContent = inspected.size === chapters.length
+        inspectedChapters.add(index);
+        reveal(
+          inspectedChapters.size === chapters.length
             ? 'PLOT TWIST: the common thread was language all along.'
-            : chapter.dataset.note ?? '';
-        }
+            : chapter.dataset.note ?? ''
+        );
+      });
+    });
+
+    waypoints.forEach((waypoint, index) => {
+      waypoint.addEventListener('click', () => {
+        waypoints.forEach((item) => item.removeAttribute('data-active'));
+        waypoint.setAttribute('data-active', '');
+        inspectedPlaces.add(index);
+        reveal(
+          inspectedPlaces.size === waypoints.length
+            ? 'ROUTE CHECK: not the shortest path. Apparently the right one.'
+            : waypoint.dataset.note ?? ''
+        );
       });
     });
   </script>
