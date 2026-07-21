@@ -1,5 +1,91 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const chapters = [
+  {
+    number: '01',
+    label: 'Psychology × Economics',
+    shortLabel: 'Psych + Econ',
+    note: 'Studied people, incentives, and why both occasionally ignore the model.',
+    pixels: [
+      '001110001110',
+      '010001010001',
+      '010101010101',
+      '010001010001',
+      '001110001110',
+      '000100001000',
+      '001110001110',
+      '010101010101',
+      '100001100001',
+      '100001100001',
+      '010010010010',
+      '010010010010',
+    ],
+  },
+  {
+    number: '02',
+    label: 'Financial AI',
+    shortLabel: 'Financial AI',
+    note: 'Built financial indicators from sentiment analysis. Markets remained emotional.',
+    pixels: [
+      '000000000010',
+      '000000000110',
+      '000000001010',
+      '010000011010',
+      '010001010010',
+      '010011000010',
+      '010110000010',
+      '011000000010',
+      '010000000010',
+      '011111111110',
+      '000000000000',
+      '001010101000',
+    ],
+  },
+  {
+    number: '03',
+    label: 'Legal AI',
+    shortLabel: 'Legal AI',
+    note: 'Now building legal AI. The hallucinations have been informed that accuracy is mandatory.',
+    pixels: [
+      '000001100000',
+      '000011110000',
+      '000111111000',
+      '001111111100',
+      '000000000000',
+      '001111111100',
+      '001001001100',
+      '001001001100',
+      '001001001100',
+      '001001001100',
+      '001111111100',
+      '000111111000',
+    ],
+  },
+];
+
+const walkerFrames = [
+  [
+    '001100',
+    '001100',
+    '000100',
+    '011110',
+    '101101',
+    '001100',
+    '010010',
+    '100001',
+  ],
+  [
+    '001100',
+    '001100',
+    '001000',
+    '011110',
+    '101101',
+    '001100',
+    '001010',
+    '010001',
+  ],
+];
 ---
 
 <Layout
@@ -7,122 +93,102 @@ import Layout from '../layouts/Layout.astro';
   description="ML engineer working on legal AI in Paris."
 >
   <main class="home">
-    <div class="intro">
-      <h1>Joshua Travis Hiepler</h1>
+    <header class="masthead">
+      <span>JTH / PARIS</span>
+      <span>ML ENGINEER</span>
+    </header>
 
-      <div class="copy">
+    <section class="intro" aria-labelledby="name">
+      <p class="eyebrow">Hello, I’m</p>
+      <h1 id="name">Joshua Travis<br />Hiepler.</h1>
+
+      <div class="bio">
         <p>
-          I’m an ML engineer in Paris, currently working on legal AI at
-          <a href="https://www.doctrine.fr/" target="_blank" rel="noreferrer">Doctrine</a>.
-        </p>
-        <p>
-          The route here was less direct: network security, psychology and
-          economics, human-behaviour research, then financial NLP. I like
-          useful technology, difficult problems, and the people on either side
-          of them.
+          I studied psychology and economics, then moved into machine learning.
+          I built financial indicators from sentiment analysis; now I work on
+          legal AI at <a href="https://www.doctrine.fr/" target="_blank" rel="noreferrer">Doctrine</a>.
         </p>
       </div>
 
       <nav aria-label="Elsewhere">
-        <a href="https://www.linkedin.com/in/jthiepler" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="https://github.com/jthiepler" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="mailto:contact@jthiepler.com">Email</a>
+        <a href="https://www.linkedin.com/in/jthiepler" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/jthiepler" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="mailto:contact@jthiepler.com">Email ↗</a>
       </nav>
-    </div>
+    </section>
 
-    <section class="career-trail" aria-labelledby="career-trail-title">
-      <div class="trail-heading">
-        <h2 id="career-trail-title">A somewhat non-linear route</h2>
-        <p>Four stops so far. The tiny people know more.</p>
+    <section class="chronicle" aria-labelledby="chronicle-title">
+      <div class="section-heading">
+        <h2 id="chronicle-title">Selected plot points</h2>
+        <span>Est. 2017–present</span>
       </div>
 
-      <div class="pixel-stage">
-        <div class="pixel-line" aria-hidden="true"></div>
+      <div class="pixel-scene">
+        <div class="route" aria-hidden="true"></div>
 
-        <button
-          class="career-stop stop-psychology"
-          type="button"
-          data-note="Psychology — once collected sleep and self-regulation data from 200 people in Hong Kong."
-          aria-label="Psychology: reveal a career note"
-        >
-          <span class="sprite sprite-psychology" aria-hidden="true">
-            <i class="pixel-head"></i>
-            <i class="pixel-body"></i>
-            <i class="pixel-thought"></i>
-          </span>
-          <span class="stop-label">psychology</span>
-        </button>
+        <div class="walker" aria-hidden="true">
+          {walkerFrames.map((frame, frameIndex) => (
+            <span class={`walker-frame frame-${frameIndex + 1}`}>
+              {frame.map((row, y) =>
+                [...row].map((pixel, x) =>
+                  pixel === '1' ? <i style={`--x:${x};--y:${y}`}></i> : null
+                )
+              )}
+            </span>
+          ))}
+        </div>
 
-        <button
-          class="career-stop stop-finance"
-          type="button"
-          data-note="Finance — taught language models to read market mood across more than ten languages."
-          aria-label="Finance: reveal a career note"
-        >
-          <span class="sprite sprite-finance" aria-hidden="true">
-            <i class="pixel-chart"></i>
-            <i class="pixel-coin"></i>
-          </span>
-          <span class="stop-label">finance</span>
-        </button>
-
-        <button
-          class="career-stop stop-ai"
-          type="button"
-          data-note="AI — made open-source models run twice as fast. They did not complain."
-          aria-label="AI: reveal a career note"
-        >
-          <span class="sprite sprite-ai" aria-hidden="true">
-            <i class="pixel-antenna"></i>
-            <i class="pixel-robot"></i>
-            <i class="pixel-legs"></i>
-          </span>
-          <span class="stop-label">AI</span>
-        </button>
-
-        <button
-          class="career-stop stop-law"
-          type="button"
-          data-note="Law — now builds German legal search and research tools where factual accuracy is non-negotiable."
-          aria-label="Law: reveal a career note"
-        >
-          <span class="sprite sprite-law" aria-hidden="true">
-            <i class="pixel-column column-one"></i>
-            <i class="pixel-column column-two"></i>
-            <i class="pixel-column column-three"></i>
-            <i class="pixel-roof"></i>
-          </span>
-          <span class="stop-label">law</span>
-        </button>
+        <div class="chapters">
+          {chapters.map((chapter) => (
+            <button
+              class="chapter"
+              type="button"
+              data-note={chapter.note}
+              aria-label={`${chapter.label}: reveal a note`}
+            >
+              <span class="chapter-number">{chapter.number}</span>
+              <span class="pixel-art" aria-hidden="true">
+                {chapter.pixels.map((row, y) =>
+                  [...row].map((pixel, x) =>
+                    pixel === '1' ? <i style={`--x:${x};--y:${y}`}></i> : null
+                  )
+                )}
+              </span>
+              <span class="chapter-label">
+                <span class="full-label">{chapter.label}</span>
+                <span class="short-label">{chapter.shortLabel}</span>
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
 
-      <p class="career-note" id="career-note" aria-live="polite">
-        Tap a stop to inspect the route.
+      <p class="field-note" id="field-note" aria-live="polite">
+        Inspect a plot point. There are no transferable skills badges here.
       </p>
     </section>
 
     <footer>
       <span>Paris, France</span>
-      <span aria-hidden="true">·</span>
-      <span>{new Date().getFullYear()}</span>
+      <span>© {new Date().getFullYear()}</span>
     </footer>
   </main>
 
   <script>
-    const stops = document.querySelectorAll<HTMLButtonElement>('.career-stop');
-    const note = document.querySelector<HTMLElement>('#career-note');
-    const visited = new Set<string>();
+    const chapters = document.querySelectorAll<HTMLButtonElement>('.chapter');
+    const fieldNote = document.querySelector<HTMLElement>('#field-note');
+    const inspected = new Set<number>();
 
-    stops.forEach((stop) => {
-      stop.addEventListener('click', () => {
-        stops.forEach((item) => item.removeAttribute('data-active'));
-        stop.setAttribute('data-active', '');
-        visited.add(stop.className);
+    chapters.forEach((chapter, index) => {
+      chapter.addEventListener('click', () => {
+        chapters.forEach((item) => item.removeAttribute('data-active'));
+        chapter.setAttribute('data-active', '');
+        inspected.add(index);
 
-        if (note) {
-          note.textContent = visited.size === stops.length
-            ? 'Achievement unlocked: a suspiciously coherent career path.'
-            : stop.dataset.note ?? '';
+        if (fieldNote) {
+          fieldNote.textContent = inspected.size === chapters.length
+            ? 'PLOT TWIST: the common thread was language all along.'
+            : chapter.dataset.note ?? '';
         }
       });
     });
