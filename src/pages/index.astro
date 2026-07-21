@@ -16,8 +16,10 @@ import Layout from '../layouts/Layout.astro';
           <a href="https://www.doctrine.fr/" target="_blank" rel="noreferrer">Doctrine</a>.
         </p>
         <p>
-          My background is in psychology, economics, and data science. I’m
-          interested in useful technology and the people it’s built for.
+          The route here was less direct: network security, psychology and
+          economics, human-behaviour research, then financial NLP. I like
+          useful technology, difficult problems, and the people on either side
+          of them.
         </p>
       </div>
 
@@ -28,10 +30,101 @@ import Layout from '../layouts/Layout.astro';
       </nav>
     </div>
 
+    <section class="career-trail" aria-labelledby="career-trail-title">
+      <div class="trail-heading">
+        <h2 id="career-trail-title">A somewhat non-linear route</h2>
+        <p>Four stops so far. The tiny people know more.</p>
+      </div>
+
+      <div class="pixel-stage">
+        <div class="pixel-line" aria-hidden="true"></div>
+
+        <button
+          class="career-stop stop-psychology"
+          type="button"
+          data-note="Psychology — once collected sleep and self-regulation data from 200 people in Hong Kong."
+          aria-label="Psychology: reveal a career note"
+        >
+          <span class="sprite sprite-psychology" aria-hidden="true">
+            <i class="pixel-head"></i>
+            <i class="pixel-body"></i>
+            <i class="pixel-thought"></i>
+          </span>
+          <span class="stop-label">psychology</span>
+        </button>
+
+        <button
+          class="career-stop stop-finance"
+          type="button"
+          data-note="Finance — taught language models to read market mood across more than ten languages."
+          aria-label="Finance: reveal a career note"
+        >
+          <span class="sprite sprite-finance" aria-hidden="true">
+            <i class="pixel-chart"></i>
+            <i class="pixel-coin"></i>
+          </span>
+          <span class="stop-label">finance</span>
+        </button>
+
+        <button
+          class="career-stop stop-ai"
+          type="button"
+          data-note="AI — made open-source models run twice as fast. They did not complain."
+          aria-label="AI: reveal a career note"
+        >
+          <span class="sprite sprite-ai" aria-hidden="true">
+            <i class="pixel-antenna"></i>
+            <i class="pixel-robot"></i>
+            <i class="pixel-legs"></i>
+          </span>
+          <span class="stop-label">AI</span>
+        </button>
+
+        <button
+          class="career-stop stop-law"
+          type="button"
+          data-note="Law — now builds German legal search and research tools where factual accuracy is non-negotiable."
+          aria-label="Law: reveal a career note"
+        >
+          <span class="sprite sprite-law" aria-hidden="true">
+            <i class="pixel-column column-one"></i>
+            <i class="pixel-column column-two"></i>
+            <i class="pixel-column column-three"></i>
+            <i class="pixel-roof"></i>
+          </span>
+          <span class="stop-label">law</span>
+        </button>
+      </div>
+
+      <p class="career-note" id="career-note" aria-live="polite">
+        Tap a stop to inspect the route.
+      </p>
+    </section>
+
     <footer>
       <span>Paris, France</span>
       <span aria-hidden="true">·</span>
       <span>{new Date().getFullYear()}</span>
     </footer>
   </main>
+
+  <script>
+    const stops = document.querySelectorAll<HTMLButtonElement>('.career-stop');
+    const note = document.querySelector<HTMLElement>('#career-note');
+    const visited = new Set<string>();
+
+    stops.forEach((stop) => {
+      stop.addEventListener('click', () => {
+        stops.forEach((item) => item.removeAttribute('data-active'));
+        stop.setAttribute('data-active', '');
+        visited.add(stop.className);
+
+        if (note) {
+          note.textContent = visited.size === stops.length
+            ? 'Achievement unlocked: a suspiciously coherent career path.'
+            : stop.dataset.note ?? '';
+        }
+      });
+    });
+  </script>
 </Layout>
